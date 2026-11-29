@@ -1,0 +1,26 @@
+{
+  "name": "imuni-apoio-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node app/servidor.js",
+    "dev": "node --watch app/servidor.js",
+    "test": "node --test",
+    "migrar": "knex migrate:latest",
+    "migracoes:status": "knex migrate:list"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "knex": "^3.3.0",
+    "pg": "^8.23.1",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "pg-mem": "^3.0.14"
+  }
+}

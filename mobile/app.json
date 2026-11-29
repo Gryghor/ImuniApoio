@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "ImuniApoio",
+    "slug": "imuni-apoio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "imuniapoio",
+    "userInterfaceStyle": "automatic",
+    "android": { "softwareKeyboardLayoutMode": "resize" },
+    "plugins": [
+      "expo-router",
+      "expo-sharing",
+      ["expo-image-picker", {
+        "photosPermission": "Permita que o ImuniApoio selecione fotos do cartão para conferência local.",
+        "cameraPermission": "Permita que o ImuniApoio use a câmera para fotografar o cartão de vacinação.",
+        "microphonePermission": false
+      }]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

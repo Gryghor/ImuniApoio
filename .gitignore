@@ -1,0 +1,24 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Builds e caches
+.expo/
+dist/
+build/
+coverage/
+
+# Bancos e arquivos locais
+*.db
+*.sqlite3
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
