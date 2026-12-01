@@ -1,0 +1,38 @@
+{
+  "calendario": {
+    "versao": "2026-rotina-verificada-01",
+    "ano": 2026,
+    "fonte": "https://www.gov.br/saude/pt-br/vacinacao/publicacoes/instrucao-normativa-que-instrui-o-calendario-nacional-de-vacinacao-2026.pdf",
+    "cobertura": "BCG, rotavírus e hepatite A em avaliações de crianças menores de 10 anos com data em 2026.",
+    "idade_maxima_exclusiva": "P10Y",
+    "publicado": true
+  },
+  "vacinas": [
+    {
+      "codigo": "BCG", "nome": "BCG", "secao": 1, "avaliavel": true, "apelidos": ["bcg", "vacina bcg"],
+      "doses": [{ "idade_ideal": "P0D", "idade_minima": "P0D", "idade_maxima_exclusiva": "P5Y" }]
+    },
+    {
+      "codigo": "ROTAVIRUS", "nome": "Rotavírus", "secao": 5, "avaliavel": true, "apelidos": ["rotavirus", "rotavirus humano", "vrh", "rotavirus humano g1p 8"],
+      "doses": [
+        { "idade_ideal": "P2M", "idade_minima": "P1M15D", "idade_maxima": "P11M29D", "idade_maxima_exclusiva": "P12M", "orientacao_fora_da_janela": "Sem 1ª dose registrada dentro da janela. Na rotina, perder a janela da 1ª dose também impede completar o esquema com a 2ª." },
+        { "idade_ideal": "P4M", "idade_minima": "P3M15D", "idade_maxima": "P23M29D", "idade_maxima_exclusiva": "P24M", "intervalo_rotina_dias": 60 }
+      ]
+    },
+    {
+      "codigo": "HEPATITE_A", "nome": "Hepatite A", "secao": 18, "avaliavel": true, "apelidos": ["hepatite a", "hepatite a inativada"],
+      "doses": [{ "idade_ideal": "P15M", "idade_minima": "P15M", "idade_maxima": "P4Y11M29D", "idade_maxima_exclusiva": "P5Y" }]
+    },
+    { "codigo": "HEPATITE_B", "nome": "Hepatite B", "apelidos": ["hepatite b"] },
+    { "codigo": "PENTA", "nome": "Pentavalente", "apelidos": ["pentavalente"] },
+    { "codigo": "VIP", "nome": "Poliomielite", "apelidos": ["vip poliomielite"] },
+    { "codigo": "VPC10", "nome": "Pneumocócica 10", "apelidos": ["pneumococica 10"] },
+    { "codigo": "MENINGO_C", "nome": "Meningocócica C", "apelidos": ["meningococica c"] },
+    { "codigo": "FEBRE_AMARELA", "nome": "Febre amarela", "apelidos": ["febre amarela"] },
+    { "codigo": "SCR", "nome": "Tríplice viral", "apelidos": ["triplice viral"] },
+    { "codigo": "DTP", "nome": "DTP", "apelidos": ["dtp"] },
+    { "codigo": "VARICELA", "nome": "Varicela", "apelidos": ["varicela"] },
+    { "codigo": "INFLUENZA", "nome": "Influenza", "apelidos": ["influenza"] },
+    { "codigo": "COVID19", "nome": "COVID-19", "apelidos": ["covid 19"] }
+  ]
+}

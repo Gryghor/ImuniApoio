@@ -1,15 +1,15 @@
 import { StyleSheet } from "react-native";
-import { tema } from "@/constants/tema";
+import type { Tema } from "@/constants/tema";
 
-export const opcoesVisuaisPilha = {
+export const opcoesVisuaisPilha = (tema: Tema) => ({
   headerShown: false,
   headerTitleStyle: { fontFamily: tema.tipografia.familias.forte },
   animation: "fade" as const,
   animationDuration: 220,
   contentStyle: { backgroundColor: tema.cores.identidade.superficie }
-};
+});
 
-export const estilosNavegacao = StyleSheet.create({
+export const criarEstilosNavegacao = (tema: Tema) => StyleSheet.create({
   posicionamento: { position: "absolute", left: 0, right: 0, alignItems: "center", paddingHorizontal: tema.navegacao.margem },
   capsula: {
     width: "100%",
@@ -22,7 +22,7 @@ export const estilosNavegacao = StyleSheet.create({
     borderWidth: tema.dimensoes.borda,
     borderColor: tema.cores.navegacao.borda,
     borderRadius: tema.navegacao.raio,
-    boxShadow: tema.navegacao.sombra,
+    boxShadow: `0px 8px 28px ${tema.cores.navegacao.sombra}`,
     elevation: tema.espacamentos.pequeno
   },
   item: { flex: 1, minWidth: 0, alignItems: "center", justifyContent: "center", gap: tema.espacamentos.minimo, borderRadius: tema.raios.circular },
@@ -33,9 +33,13 @@ export const estilosNavegacao = StyleSheet.create({
   pressionado: { opacity: tema.interacao.opacidadePressionado }
 });
 
-export const opcoesVisuaisAbas = {
+export const opcoesVisuaisAbas = (tema: Tema) => ({
   animation: "fade" as const,
   tabBarActiveTintColor: tema.cores.sobreAcao,
   tabBarInactiveTintColor: tema.cores.navegacao.inativo,
-  tabBarHideOnKeyboard: true
-};
+  tabBarHideOnKeyboard: true,
+  headerStyle: { backgroundColor: tema.cores.identidade.superficie },
+  headerTintColor: tema.cores.titulo,
+  headerTitleStyle: { fontFamily: tema.tipografia.familias.forte },
+  sceneStyle: { backgroundColor: tema.cores.identidade.superficie }
+});

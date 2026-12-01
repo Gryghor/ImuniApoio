@@ -1,0 +1,2333 @@
+{
+  "calendario": {
+    "versao": "2026-importado-36392ba61564f8f7d5e1769d6eb50673e07bcc6144a32fa19e77bd2ce5617940",
+    "ano": 2026,
+    "fonte": "Instrução Normativa do Calendário Nacional de Vacinação 2026 (MS/SVSA/DPNI/CGICI), atualizada em 13/02/2026",
+    "publicado": false,
+    "metadados": {
+      "meta": {
+        "fonte": "Instrução Normativa do Calendário Nacional de Vacinação 2026 (MS/SVSA/DPNI/CGICI), atualizada em 13/02/2026",
+        "convencoes": {
+          "idades": "Duração ISO-8601 contada a partir do nascimento: P2M = 2 meses; P1M15D = 1 mês e 15 dias; P4Y11M29D = 4 anos, 11 meses e 29 dias.",
+          "max_inclusivo": "Todo campo 'max' é inclusivo (até 4a11m29d significa que no dia seguinte já passou).",
+          "intervalos": "Intervalos em dias (D), semanas (W) ou meses (M). 'int_rec' = recomendado; 'int_min' = mínimo; 'int_min_exc' = mínimo apenas em situação excepcional.",
+          "excepcional": "Intervalo reduzido só em viagem programada ou exposição a risco epidemiológico (Informações Gerais, p.49). O app deve pedir confirmação do vacinador, pois não favorece a resposta imunológica.",
+          "pag": "Página da Instrução Normativa de onde a regra foi extraída, para auditoria."
+        },
+        "efeitos_de_condicao": {
+          "CONTRAINDICADA": "Não vacinar.",
+          "ADIAR": "Adiar até resolução ou prazo indicado.",
+          "AVALIACAO_MEDICA": "Só vacinar após avaliação médica / risco-benefício (alerta, não bloqueio automático).",
+          "PRECAUCAO": "Pode vacinar, com cuidado ou conduta especial (exibir orientação)."
+        },
+        "status_de_saida_sugeridos": {
+          "COMPLETO": "Esquema completo (nada a fazer).",
+          "EM_DIA": "Doses recebidas até agora estão de acordo com a idade; próxima dose ainda não é devida.",
+          "ELEGIVEL_AGORA": "Dose devida e pode ser aplicada hoje.",
+          "AGUARDAR": "Dose devida, mas falta idade mínima ou intervalo mínimo; informar a data mais cedo possível.",
+          "ATRASADA": "Passou da idade ideal e ainda está dentro do limite máximo: atualizar o mais breve possível.",
+          "PERDEU_OPORTUNIDADE": "Passou do limite máximo da faixa; a dose não é mais recomendada na rotina (ver 'ao_perder_oportunidade').",
+          "CONTRAINDICADA": "Alguma contraindicação registrada.",
+          "ADIAR": "Alguma precaução que adia a dose.",
+          "AVALIACAO_MEDICA": "Encaminhar / exigir avaliação.",
+          "NAO_SE_APLICA": "Fora do grupo-alvo da vacina."
+        },
+        "lacunas_do_documento": [
+          "O documento não define o tratamento de uma dose aplicada ANTES da idade ou do intervalo mínimo. O app deve sinalizar 'dose com intervalo/idade abaixo do mínimo: avaliar com a equipe' em vez de decidir invalidar ou revalidar.",
+          "BCG, criança exposta ao HIV: p.2 diz 'até 18 meses' e p.4 diz 'até 4a11m29d com prescrição médica'. Regra abaixo usa a p.4 com alerta de prescrição.",
+          "MenACWY adolescente: texto diz 'entre 11 e 14 anos' (sem '11m29d'). Regra abaixo assume até 14a11m29d; confirmar com a coordenação.",
+          "Varicela, povos indígenas: o texto cita 'vacina tetravalente' (provável erro de digitação para tetraviral).",
+          "Febre amarela: faixa geral vai até 59a11m29d; ≥60 anos entra só como exceção caso a caso (Quadro 2)."
+        ]
+      },
+      "condicoes": {
+        "FEBRE_AGUDA_MOD_GRAVE": "Doença febril aguda moderada ou grave",
+        "HIPERSENSIBILIDADE": "Reação de hipersensibilidade a dose anterior ou a componente da formulação",
+        "ANAFILAXIA_VACINA_ANTERIOR": "Anafilaxia/choque anafilático após dose anterior da mesma vacina",
+        "GESTANTE": "Gestante",
+        "LACTANTE": "Lactante",
+        "LACTANTE_BEBE_MENOR_6M": "Nutriz que amamenta criança com menos de 6 meses",
+        "PUERPERA_ATE_45D": "Puérpera até 45 dias pós-parto",
+        "MULHER_IDADE_FERTIL": "Mulher em idade fértil (vacinas vivas atenuadas)",
+        "IMUNODEFICIENCIA_PRIMARIA": "Imunodeficiência primária (erros inatos da imunidade)",
+        "IMUNODEFICIENCIA_GRAVE": "Imunodeficiência/imunodepressão grave (clínica ou laboratorial, primária ou adquirida)",
+        "HIV_ASSINTOMATICO_SEM_IMUNODEPRESSAO": "Vivendo com HIV, assintomático, sem sinais de imunodeficiência",
+        "HIV_SINTOMATICO_OU_IMUNODEPRESSAO": "Vivendo com HIV sintomático ou com função imunológica comprometida",
+        "HIV_EXPOSTO_VERTICAL": "Criança exposta verticalmente ao HIV (infecção não confirmada)",
+        "CD4_CATEGORIA": "Categoria de CD4 por idade: AUSENTE | MODERADA | GRAVE (ver Quadro 3 em FEBRE_AMARELA)",
+        "CORTICOIDE_DOSE_IMUNOSSUPRESSORA": "Corticoide em dose imunossupressora (prednisona ≥2 mg/kg/dia até 10 kg, ou ≥20 mg/dia acima de 10 kg) por período prolongado",
+        "IMUNOSSUPRESSOR_BIOLOGICO_EM_USO": "Em uso de imunossupressor, imunomodulador ou biológico (ver Quadro 11)",
+        "QUIMIOTERAPIA": "Em quimioterapia",
+        "NEOPLASIA_MALIGNA": "Neoplasia maligna",
+        "TRANSPLANTE_ORGAO_SOLIDO": "Transplante de órgão sólido",
+        "TRANSPLANTE_MEDULA_TCTH": "Transplante de medula/células-tronco hematopoiéticas",
+        "DOENCA_REUMATOLOGICA": "Doença reumatológica",
+        "DOENCA_AUTOIMUNE": "Doença autoimune",
+        "DOENCA_TIMO": "Doença do timo (miastenia gravis, timoma, ausência ou remoção do timo)",
+        "DOENCA_FALCIFORME_HIDROXIUREIA": "Doença falciforme em uso de hidroxiureia",
+        "NEUTROFILOS_MENOR_1500": "Neutrófilos < 1.500 células/mm³",
+        "ALERGIA_PROTEINA_LEITE": "Alergia à proteína do leite de vaca (lactoalbumina)",
+        "ALERGIA_OVO_URTICARIA": "Alergia a ovo com apenas urticária",
+        "ALERGIA_OVO_ANAFILAXIA": "Alergia a ovo com anafilaxia (angioedema, desconforto respiratório, vômitos repetidos)",
+        "HIPERSENSIBILIDADE_OVO_GELATINA": "Hipersensibilidade a ovo de galinha ou gelatina",
+        "TROMBOCITOPENIA_OU_COAGULOPATIA": "Trombocitopenia ou distúrbio de coagulação",
+        "DOENCA_HEMORRAGICA_GRAVE": "Doença hemorrágica com tendência a sangramento grave (ex.: hemofilia) → via SC",
+        "PURPURA_TROMBOCITOPENICA_POS_DOSE": "Púrpura trombocitopênica idiopática após dose anterior",
+        "ESCLEROSE_MULTIPLA": "Esclerose múltipla",
+        "SGB_HISTORICO": "História de síndrome de Guillain-Barré",
+        "SGB_ATE_42D_APOS_INFLUENZA": "SGB em até 42 dias após dose anterior de influenza",
+        "NEUROLOGICO_EM_ATIVIDADE": "Quadro neurológico em atividade",
+        "CONVULSAO_72H_POS_DOSE": "Convulsão nas 72 h após dose anterior de vacina com pertussis",
+        "HHE_48H_POS_DOSE": "Episódio hipotônico-hiporresponsivo nas 48 h após dose anterior",
+        "ENCEFALOPATIA_7D_POS_DOSE": "Encefalopatia aguda grave em até 7 dias após dose anterior",
+        "HISTORICO_CONVULSAO_PESSOAL_FAMILIAR": "História pessoal/familiar de convulsão",
+        "CHORO_INCONSOLAVEL_OU_FEBRE_39_5": "Choro intenso incontrolável ou febre >39,5 °C após dose anterior de penta/DTP/DTPa",
+        "REACAO_ARTHUS": "Reação local grave tipo Arthus após dose anterior de toxoide",
+        "NEUROPATIA_PLEXO_BRAQUIAL": "Reação neurológica, como neuropatia do plexo braquial",
+        "PESO_MENOR_2000G": "Recém-nascido com peso < 2.000 g (BCG)",
+        "PESO_MENOR_1000G": "Nascido com < 1.000 g",
+        "PREMATURO_ATE_28S": "Muito prematuro (≤ 28 semanas de gestação)",
+        "MAE_ANTI_TNF_6M_GESTACAO": "Mãe usou anti-TNF por ≥ 6 meses nos 2 últimos trimestres",
+        "MAE_ANTI_CD20_12M": "Mãe usou anti-CD20 (rituximabe) – 12 meses contados da última dose na gestação",
+        "MAE_BIOLOGICO_GESTACAO": "Mãe usou biológico na gestação (vacinas vivas após 6 a 8 meses de vida)",
+        "MAE_MONOCLONAL_POS_PARTO": "Mãe recebeu anticorpo monoclonal só no pós-parto (não restringe vacinas)",
+        "CONTATO_TB_PULMONAR_LARINGEA": "Recém-nascido contato de tuberculose pulmonar/laríngea",
+        "TRIAGEM_IMUNODEFICIENCIA_PRIMARIA_PENDENTE": "Recém-nascido com triagem para imunodeficiência primária sem resultado",
+        "INFECCAO_PELE_GENERALIZADA_OU_INTERNADO_GRAVE": "Infecção de pele generalizada ou hospitalizado com comprometimento do estado geral",
+        "GASTROENTERITE_AGUDA": "Quadro agudo de gastroenterite",
+        "INTUSSUSCEPCAO_OU_MALFORMACAO_TGI": "História de intussuscepção ou malformação congênita não corrigida do trato gastrointestinal",
+        "CONTATO_HANSENIASE": "Contato domiciliar de pessoa com hanseníase, examinado e sem sinais/sintomas",
+        "HANSENIASE_TRATADA_OU_TB_EM_TRATAMENTO": "Já foi caso de hanseníase tratado, ou em tratamento de tuberculose",
+        "COVID_CONFIRMADO": "Caso confirmado de covid-19",
+        "SUSPEITA_SARAMPO_CAXUMBA_RUBEOLA": "Suspeita de sarampo, caxumba ou rubéola",
+        "RECEBEU_IMUNOGLOBULINA_OU_HEMODERIVADO": "Recebeu imunoglobulina, sangue, plasma ou hemoderivado (ver Quadros 9 e 10)",
+        "DENGUE_RECENTE": "Teve dengue (aguardar 6 meses para iniciar esquema)",
+        "FA_CHIK_ZIKA_RECENTE": "Teve febre amarela, chikungunya ou zika (aguardar 30 dias após recuperação)",
+        "CONVIVENTE_IMUNODEPRIMIDO": "Convive com imunodeprimido (recomendação adicional de vacinação)",
+        "CASO_OU_CONTATO_COQUELUCHE": "Caso de coqueluche ou contato de caso confirmado",
+        "CASO_SUSPEITO_COQUELUCHE": "Contato com sinais clássicos de coqueluche (suspeito)",
+        "PRE_IMUNOSSUPRESSAO_PLANEJADA": "Imunossupressão planejada (vacinar antes, ver Notas do Quadro 11)",
+        "ANTI_HBS_MENOR_10": "Anti-HBs < 10 mUI/mL",
+        "MAE_HBSAG_POSITIVA_OU_DESCONHECIDA": "Mãe HBsAg positiva ou sem informação do status",
+        "DOACAO_SANGUE_ORGAO_PLANEJADA": "Pretende doar sangue/órgãos (aguardar 4 semanas após tríplice viral; doar antes)",
+        "DOENCA_AGUDA_INICIO_CRONICA": "Febre, doença aguda ou início agudo de doença crônica (covid)",
+        "ESAVI_FAMILIAR_PROXIMO": "Histórico familiar próximo (pais, irmãos, filhos) de ESAVI (febre amarela)",
+        "ANTICOAGULACAO_AAS_PREVISTO": "Uso de ácido acetilsalicílico (AAS) – evitar por 45 dias após varicela"
+      },
+      "blocos_comuns": {
+        "FEBRE_AGUDA": {
+          "codigo": "FEBRE_AGUDA_MOD_GRAVE",
+          "efeito": "ADIAR",
+          "obs": "Adiar até melhora do quadro."
+        },
+        "HIPERSENSIBILIDADE": {
+          "codigo": "HIPERSENSIBILIDADE",
+          "efeito": "CONTRAINDICADA",
+          "obs": "História de reação de hipersensibilidade a dose anterior ou a qualquer componente."
+        }
+      },
+      "regras_gerais_entre_vacinas": {
+        "simultaneidade_padrao": "Todas as vacinas do calendário podem ser aplicadas no mesmo dia, sem intervalo mínimo, exceto os casos abaixo (Quadro 7, p.51).",
+        "quadro_7": [
+          {
+            "a": "inativada",
+            "b": "inativada ou atenuada",
+            "regra": "sem intervalo; simultânea ou qualquer intervalo"
+          },
+          {
+            "a": "atenuada oral (rotavírus)",
+            "b": "qualquer injetável",
+            "regra": "sem intervalo"
+          },
+          {
+            "a": "atenuada injetável",
+            "b": "atenuada injetável",
+            "idade": "<2 anos",
+            "vacinas": [
+              "SCR/SCRV",
+              "FEBRE_AMARELA"
+            ],
+            "regra": "NÃO simultâneas em rotina; intervalo 30 dias (mín. 15 excepcional). Exceção: emergência epidemiológica com circulação concomitante de FA e sarampo/caxumba/rubéola → simultâneas, avaliando risco-benefício."
+          },
+          {
+            "a": "atenuada injetável",
+            "b": "atenuada injetável",
+            "idade": ">=2 anos",
+            "vacinas": [
+              "VARICELA",
+              "FEBRE_AMARELA",
+              "SCR/SCRV",
+              "DENGUE (>=4 anos)"
+            ],
+            "regra": "simultâneas ou intervalo de 30 dias (mín. 15 excepcional; para dengue: concomitante ou após 30 dias)"
+          },
+          {
+            "a": "VPC13 (quando disponível)",
+            "b": "VPP23 (pneumo 23)",
+            "regra": "não simultâneas; mínimo 8 semanas entre elas, VPC13 primeiro. Se VPP23 foi primeiro: 1 ano até VPC13."
+          },
+          {
+            "a": "COVID-19",
+            "b": "qualquer outra",
+            "regra": "qualquer momento antes/depois ou simultânea, exceto vacina mpox; locais separados (preferir extremidades diferentes)."
+          },
+          {
+            "a": "DENGUE",
+            "b": "inativadas e outras",
+            "regra": "concomitante ou a partir de 24 h após a dengue"
+          },
+          {
+            "a": "VSR",
+            "b": "dTpa e demais",
+            "regra": "simultânea (preferível, para não perder oportunidade) em locais diferentes"
+          }
+        ],
+        "pos_imunoglobulina_vacina_viva_injetavel_meses_quadro_9": {
+          "IG_antitetanica": 3,
+          "IG_anti_hepatite_B": 3,
+          "IG_antirrabica": 4,
+          "IG_antivaricela": 5,
+          "obs": "Após uso da vacina, aguardar 2 semanas para receber imunoglobulina (SCR). Dengue: aguardar 3 meses (mín. 6 semanas)."
+        },
+        "pos_sangue_hemoderivado_vacina_viva_injetavel_meses_quadro_10": {
+          "hemacias_lavadas": 0,
+          "concentrado_hemacias": 5,
+          "sangue_total": 6,
+          "plasma_ou_plaquetas": 7,
+          "IGIV_reposicao_300_400mg_kg": 8,
+          "IGIV_terapeutica_1000mg_kg": 10,
+          "IGIV_terapeutica_1600_2000mg_kg": 11,
+          "IG_intramuscular_profilatica": 6
+        },
+        "pos_imunossupressor_intervalo_quadro_11": {
+          "corticoide_ge_2mg_kg_dia_ou_ge_20mg_dia_mais_de_2_semanas": "1 mês",
+          "metotrexato_ge_0_4mg_kg_semana_ou_ge_20mg_dia": "1 a 3 meses",
+          "leflunomida": "quando nível sérico < 0,02 mg/L",
+          "sulfassalazina_hidroxicloroquina": "nenhum",
+          "micofenolato_azatioprina_ciclofosfamida_ciclosporina_tacrolimo_6MP": "3 meses",
+          "biologicos_anticitocinas_e_coestimulacao_T": "3 meses (mín. 5 meias-vidas ou o que for menor)",
+          "biologicos_depletores_linfocito_B": "6 meses",
+          "inibidores_JAK_tofacitinibe": "2 semanas"
+        },
+        "notas_quadro_11": [
+          "Vacinar preferencialmente ANTES da imunossupressão: inativadas ≥14 dias antes; atenuadas idealmente 4 semanas (mínimo 2 semanas).",
+          "Bebês de mulheres que usaram biológicos na gestação: vacinas vivas atenuadas após 6 a 8 meses de idade."
+        ],
+        "vias_e_locais_alternativos_quadro_6": "Ausência de membros, gesso ou lesões: avaliação caso a caso, manter a via preconizada, usar sítios diferentes por produto e registrar o local no cartão. ID: deltoide, antebraço interno, parte superior das costas. SC: deltoide, face posterior do braço, coxa anterolateral, abdome (≥3 cm do umbigo), escápula. IM: ventroglútea, dorsoglútea (resposta pode ser menor), vasto lateral, deltoide (preferir >12 meses)."
+      },
+      "algoritmo_de_avaliacao_sugerido": [
+        "1. Calcular a idade na data da avaliação (anos/meses/dias) e montar o perfil: idade, sexo, gestação/puerpério/lactação, grupos (profissional de saúde, indígena, quilombola etc.) e condições clínicas (códigos de 'condicoes').",
+        "2. Para cada vacina: checar elegibilidade (faixa de rotina OU algum grupo). Se não elegível → NAO_SE_APLICA.",
+        "3. Aplicar CONTRAINDICACOES: se alguma condição do paciente casar → status CONTRAINDICADA (ou AVALIACAO_MEDICA conforme o efeito). Interromper a vacina.",
+        "4. Contar doses válidas registradas (data + produto). Marcar como 'abaixo do mínimo' as doses com idade/intervalo inferior ao mínimo, sem invalidar automaticamente (ver lacunas_do_documento).",
+        "5. Determinar a próxima dose pelo esquema (doses[]) e pelas regras de atualização (atualizacao[]). Calcular: data_ideal, data_minima (idade mínima e intervalo mínimo da dose anterior) e data_limite (max).",
+        "6. Comparar com a data de hoje: antes da data mínima → AGUARDAR; entre mínima e limite → ELEGIVEL_AGORA (ou ATRASADA se passou da ideal); após o limite → PERDEU_OPORTUNIDADE e aplicar 'ao_perder_oportunidade'/vacina substituta.",
+        "7. Aplicar PRECAUCOES: ADIAR → mostrar 'adiar até X'; AVALIACAO_MEDICA → alerta; PRECAUCAO → exibir orientação.",
+        "8. Checar regras entre vacinas (regras_gerais_entre_vacinas) para propor o que aplicar no mesmo dia e o que precisa de intervalo (atenuadas injetáveis, VPC13 x VPP23, imunoglobulinas/hemoderivados/imunossupressores).",
+        "9. Vacinas anuais/periódicas (influenza, COVID-19) e por gestação (dTpa, VSR, influenza, COVID-19): avaliar por temporada/gestação, não por contagem de doses de toda a vida.",
+        "10. Registrar sempre a regra e a página aplicada (campo 'pag') na saída, para auditoria e conferência pelo vacinador."
+      ]
+    }
+  },
+  "vacinas": [
+    {
+      "codigo": "BCG",
+      "nome": "BCG",
+      "secao": 1,
+      "paginas": "1-4",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "BCG",
+        "topico": 1,
+        "nome": "BCG",
+        "pag": "1-4",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P0D",
+            "max": "P4Y11M29D"
+          },
+          "grupos": [
+            {
+              "grupo": "CONTATO_HANSENIASE",
+              "min": "P0D",
+              "max": null,
+              "obs": "ver imunoprofilaxia hanseníase abaixo"
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P0D",
+            "obs": "Dose única, o mais cedo possível, de preferência na maternidade."
+          }
+        ],
+        "atualizacao": [
+          {
+            "se": "não vacinado ao nascer e idade <= 4a11m29d",
+            "faca": "Vacinar na 1ª visita ao serviço (até 30 dias, o mais breve possível). Disponível na rede até 4a11m29d.",
+            "pag": 1
+          },
+          {
+            "se": "idade >= 5 anos",
+            "faca": "Não vacinar (exceto contato domiciliar de hanseníase).",
+            "pag": 2
+          }
+        ],
+        "hansenise_contatos": {
+          "pag": 3,
+          "criterio": "Contato domiciliar (nos últimos 5 anos antes do diagnóstico) de caso PB/MB, examinado e sem sinais/sintomas. Convivência muito curta: critério médico. Respeitar intervalo de 6 meses da dose anterior.",
+          "regras": [
+            {
+              "idade": "<1 ano",
+              "historico": "sem BCG",
+              "faca": "1 dose única"
+            },
+            {
+              "idade": "<1 ano",
+              "historico": "com BCG",
+              "faca": "nenhuma nova dose"
+            },
+            {
+              "idade": ">=1 ano",
+              "historico": "sem vacina, incerteza ou sem cicatriz",
+              "faca": "1 dose"
+            },
+            {
+              "idade": ">=1 ano",
+              "historico": "comprovadamente 1 dose",
+              "faca": "1 dose, intervalo mín. 6 meses, ~1 cm acima da cicatriz"
+            },
+            {
+              "idade": ">=1 ano",
+              "historico": "comprovadamente 2 doses",
+              "faca": "nenhuma"
+            },
+            {
+              "condicao": "GESTANTE",
+              "faca": "adiar para o pós-parto"
+            },
+            {
+              "condicao": "HANSENIASE_TRATADA_OU_TB_EM_TRATAMENTO",
+              "faca": "não necessita imunoprofilaxia"
+            },
+            {
+              "condicao": "HIV_ASSINTOMATICO_SEM_IMUNODEPRESSAO",
+              "idade": ">=5 anos",
+              "faca": "contraindicada mesmo assintomático"
+            }
+          ]
+        },
+        "contraindicacoes": [
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "A partir de 5 anos, ninguém vacina (inclusive profissionais de saúde), exceto contatos domiciliares de hanseníase."
+          },
+          {
+            "codigo": "IMUNODEFICIENCIA_PRIMARIA",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "IMUNODEFICIENCIA_GRAVE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Imunodeficiência primária ou adquirida."
+          },
+          {
+            "codigo": "CORTICOIDE_DOSE_IMUNOSSUPRESSORA",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Por mais de 2 semanas."
+          },
+          {
+            "codigo": "MAE_ANTI_TNF_6M_GESTACAO",
+            "efeito": "CONTRAINDICADA",
+            "obs": "RN de mãe que usou anti-TNF por >=6 meses nos 2 últimos trimestres."
+          },
+          {
+            "codigo": "MAE_ANTI_CD20_12M",
+            "efeito": "CONTRAINDICADA",
+            "obs": "12 meses contados da última dose na gestação."
+          },
+          {
+            "codigo": "CONTATO_TB_PULMONAR_LARINGEA",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Se infectado; seguir PNCT."
+          },
+          {
+            "codigo": "NEOPLASIA_MALIGNA",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "GESTANTE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "HIV_ASSINTOMATICO_SEM_IMUNODEPRESSAO",
+            "idade_min": "P5Y",
+            "efeito": "CONTRAINDICADA",
+            "obs": "A partir de 5 anos, pessoa vivendo com HIV não vacina."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "PESO_MENOR_2000G",
+            "efeito": "ADIAR",
+            "obs": "Adiar até atingir 2.000 g."
+          },
+          {
+            "codigo": "FEBRE_AGUDA_MOD_GRAVE",
+            "efeito": "ADIAR",
+            "obs": "Doença febril aguda grave."
+          },
+          {
+            "codigo": "INFECCAO_PELE_GENERALIZADA_OU_INTERNADO_GRAVE",
+            "efeito": "ADIAR"
+          },
+          {
+            "codigo": "IMUNOSSUPRESSOR_BIOLOGICO_EM_USO",
+            "efeito": "ADIAR",
+            "obs": "Adiar até 3 meses após o término de imunodepressores, imunomoduladores ou corticoide em dose alta."
+          },
+          {
+            "codigo": "TRIAGEM_IMUNODEFICIENCIA_PRIMARIA_PENDENTE",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Critério médico adiar até o resultado."
+          },
+          {
+            "codigo": "HIV_EXPOSTO_VERTICAL",
+            "efeito": "PRECAUCAO",
+            "obs": "Vacinar ao nascer ou o mais cedo possível; se chegar até 4a11m29d sem vacina: dar se assintomática, sem imunodepressão e COM prescrição médica. Infecção HIV confirmada: vacinar só se sem alteração imunológica e sem sinais clínicos."
+          },
+          {
+            "codigo": "MAE_MONOCLONAL_POS_PARTO",
+            "efeito": "PRECAUCAO",
+            "obs": "Não impede vacinas vivas/inativadas."
+          }
+        ],
+        "revacinacao": "Sem cicatriz NÃO é motivo de revacinar. Exceção: dose inválida identificada no ato (vacina vencida, dose subterapêutica) → monitorar 3 meses e, se sem cicatriz, revacinar.",
+        "comprovacao": "Cartão/caderneta e/ou cicatriz vacinal e/ou nódulo palpável no deltoide direito.",
+        "administracao": "ID, braço direito (inserção inferior do deltoide). <1 ano: 0,05 mL; >=1 ano: 0,1 mL."
+      }
+    },
+    {
+      "codigo": "HEPATITE_B",
+      "nome": "Hepatite B (recombinante) - HB",
+      "secao": 2,
+      "paginas": "4-7",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "HEPATITE_B",
+        "topico": 2,
+        "nome": "Hepatite B (recombinante) - HB",
+        "pag": "4-7",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P0D",
+            "max": null
+          },
+          "obs": "Toda a população a partir do nascimento."
+        },
+        "doses": [
+          {
+            "dose": "D1 (RN)",
+            "idade_ideal": "P0D",
+            "idade_limite_ideal": "PT12H",
+            "max": "P1M",
+            "obs": "Na sala de parto ou nas primeiras 12 h, ainda na maternidade. Até 1 mês de vida. Passou de 1 mês: NÃO recebe mais essa dose (segue com penta aos 2, 4 e 6 meses)."
+          },
+          {
+            "dose": "D2-D4",
+            "via": "PENTA",
+            "obs": "Demais doses com a penta aos 2, 4 e 6 meses (Tópico 3)."
+          }
+        ],
+        "atualizacao": [
+          {
+            "se": "RN sem dose até 1 mês de vida",
+            "faca": "Iniciar esquema com penta aos 2, 4, 6 meses.",
+            "pag": 5
+          },
+          {
+            "se": "idade >= 7 anos sem esquema completo (3 doses)",
+            "faca": "Iniciar/completar com HB monovalente, 0-1-6 meses (1 mês D1→D2; 6 meses D1→D3). Não reiniciar.",
+            "pag": 5
+          },
+          {
+            "se": "atraso na administração das doses",
+            "faca": "Esquema acelerado: mín. 1 mês D1→D2, 2 meses D2→D3, 4 meses D1→D3.",
+            "pag": 5
+          },
+          {
+            "condicao": "GESTANTE",
+            "faca": "Se esquema incompleto: completar na gestação; se impossível, até 45 dias de puerpério. Não reiniciar. Exposição (sexual/acidente biológico) em qualquer trimestre: vacina + imunoglobulina anti-hepatite B.",
+            "pag": 5
+          }
+        ],
+        "imunoprofilaxia_RN_mae_HBsAg_positiva_ou_desconhecida": {
+          "pag": "6-7",
+          "faca": "1 dose de imunoglobulina anti-HB + 1ª dose da vacina monovalente em sítios musculares distintos. Vacina na sala de parto ou nas 12 h; se impossível, até 24 h. Imunoglobulina no máximo até 7 dias do parto.",
+          "sorologia": "Anti-HBs entre 30 e 60 dias após a última dose do esquema básico (também para filhos de mãe HIV+)."
+        },
+        "revacinacao": "Não é rotina em imunocompetentes. Revacinar se anti-HBs < 10 mUI/mL em: lactentes de mãe HBsAg+, hemodiálise, profissionais de saúde, imunossuprimidos (TMO, HIV, quimioterapia).",
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          },
+          {
+            "codigo": "PURPURA_TROMBOCITOPENICA_POS_DOSE",
+            "efeito": "CONTRAINDICADA"
+          }
+        ],
+        "precaucoes": [
+          {
+            "usa_bloco": "FEBRE_AGUDA"
+          },
+          {
+            "codigo": "DOENCA_HEMORRAGICA_GRAVE",
+            "efeito": "PRECAUCAO",
+            "obs": "Pode usar via SC."
+          },
+          {
+            "codigo": "ESCLEROSE_MULTIPLA",
+            "efeito": "AVALIACAO_MEDICA"
+          },
+          {
+            "codigo": "IMUNOSSUPRESSOR_BIOLOGICO_EM_USO",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Condições especiais (renal crônico, hemodiálise, HIV, PEP): Manual do CRIE 2023."
+          }
+        ],
+        "administracao": "IM (não aplicar em glúteo, SC ou ID). <2 anos: vasto lateral; >=2 anos: pode ser deltoide. Até 15 anos: 0,5 mL; >=16 anos: 1,0 mL."
+      }
+    },
+    {
+      "codigo": "PENTA",
+      "nome": "Penta (DTP + Hib + HB)",
+      "secao": 3,
+      "paginas": "7-9",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "PENTA",
+        "topico": 3,
+        "nome": "Penta (DTP + Hib + HB)",
+        "pag": "7-9",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P2M",
+            "max": "P6Y11M29D"
+          },
+          "idade_min_absoluta": "P1M15D",
+          "obs": "Antes de 6 semanas (1m15d) só em caso excepcional. Contraindicada a partir de 7 anos."
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P2M"
+          },
+          {
+            "dose": "D2",
+            "idade_ideal": "P4M",
+            "int_rec": "P60D",
+            "int_min": "P60D",
+            "int_min_exc": "P30D"
+          },
+          {
+            "dose": "D3",
+            "idade_ideal": "P6M",
+            "idade_min": "P6M",
+            "int_rec": "P60D",
+            "int_min_exc": "P30D",
+            "obs": "Nunca antes dos 6 meses. Mínimo de 4 meses entre D1 e D3 (componente HB)."
+          }
+        ],
+        "reforcos": "Feitos com DTP (Tópico 14): R1 aos 15 meses e R2 aos 4 anos.",
+        "atualizacao": [
+          {
+            "se": "idade < 7 anos com esquema incompleto",
+            "faca": "Completar as 3 doses considerando histórico, intervalos de 60 dias (mín. 30 excepcional), D1→D3 ≥ 4 meses, D3 só a partir dos 6 meses. Última possibilidade: 6a11m29d.",
+            "pag": 8
+          },
+          {
+            "se": "idade >= 7 anos",
+            "faca": "Penta CONTRAINDICADA: usar dT + HB monovalente (Tópicos 17 e 2).",
+            "pag": 8
+          }
+        ],
+        "ao_perder_oportunidade": "Após 6a11m29d, passar para dT + HB monovalente.",
+        "imunoprofilaxia_difteria_coqueluche": "Contatos próximos e prolongados <7 anos de casos suspeitos/confirmados sem esquema básico: atualizar com penta e DTP; se faltar DTP, usar penta como reforço. ≥7 anos: dT e dTpa.",
+        "adiar_coqueluche": "Casos de coqueluche ou contatos elegíveis: vacinar ≥15 dias após fim da antibioticoterapia/quimioprofilaxia. Contato com sinais clássicos (suspeito): adiar até resultado/conclusão clínica.",
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          },
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "A partir de 7 anos."
+          },
+          {
+            "codigo": "NEUROLOGICO_EM_ATIVIDADE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "CONVULSAO_72H_POS_DOSE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "HHE_48H_POS_DOSE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "ENCEFALOPATIA_7D_POS_DOSE",
+            "efeito": "CONTRAINDICADA"
+          }
+        ],
+        "precaucoes": [
+          {
+            "usa_bloco": "FEBRE_AGUDA"
+          },
+          {
+            "codigo": "PESO_MENOR_1000G",
+            "efeito": "PRECAUCAO",
+            "obs": "Maior risco de apneia; preferir menor número de injeções por visita (CRIE 2023)."
+          },
+          {
+            "codigo": "HISTORICO_CONVULSAO_PESSOAL_FAMILIAR",
+            "efeito": "PRECAUCAO",
+            "obs": "Antitérmico/analgésico na hora e em intervalos regulares nas 24 a 48 h seguintes."
+          },
+          {
+            "codigo": "CHORO_INCONSOLAVEL_OU_FEBRE_39_5",
+            "efeito": "PRECAUCAO",
+            "obs": "Idem; considerar vacinas especiais (CRIE)."
+          }
+        ],
+        "administracao": "IM, vasto lateral. 0,5 mL. SC só em doença hemorrágica."
+      }
+    },
+    {
+      "codigo": "VIP",
+      "nome": "Poliomielite 1, 2 e 3 (inativada)",
+      "secao": 4,
+      "paginas": "9-10",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "VIP",
+        "topico": 4,
+        "nome": "Poliomielite 1, 2 e 3 (inativada)",
+        "pag": "9-10",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P2M",
+            "max": "P4Y11M29D"
+          },
+          "grupos": [
+            {
+              "grupo": "VIAJANTE_INTERNACIONAL",
+              "min": "P5Y",
+              "max": null,
+              "obs": "De/para áreas com recomendação de vacinação contra polio."
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P2M"
+          },
+          {
+            "dose": "D2",
+            "idade_ideal": "P4M",
+            "int_rec": "P60D",
+            "int_min_exc": "P30D"
+          },
+          {
+            "dose": "D3",
+            "idade_ideal": "P6M",
+            "int_rec": "P60D",
+            "int_min_exc": "P30D"
+          },
+          {
+            "dose": "Reforço",
+            "idade_ideal": "P15M",
+            "int_min": "P6M",
+            "ref": "após D3"
+          }
+        ],
+        "atualizacao": "Atualizar o mais breve possível até 4a11m29d, intervalo 60 dias (mín. 30 excepcional) e reforço ≥6 meses após D3. Nos primeiros 6 meses de vida o mínimo de 30 dias só vale se houver risco de exposição à circulação viral (viajante p/ região endêmica, surto).",
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          }
+        ],
+        "precaucoes": [
+          {
+            "usa_bloco": "FEBRE_AGUDA"
+          }
+        ],
+        "administracao": "IM, vasto lateral, 0,5 mL (SC em discrasias sanguíneas)."
+      }
+    },
+    {
+      "codigo": "ROTAVIRUS",
+      "nome": "Rotavírus humano G1P[8] (atenuada) - VRH",
+      "secao": 5,
+      "paginas": "11-12",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "ROTAVIRUS",
+        "topico": 5,
+        "nome": "Rotavírus humano G1P[8] (atenuada) - VRH",
+        "pag": "11-12",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P1M15D",
+            "max": "P23M29D"
+          }
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P2M",
+            "idade_min": "P1M15D",
+            "max": "P11M29D"
+          },
+          {
+            "dose": "D2",
+            "idade_ideal": "P4M",
+            "idade_min": "P3M15D",
+            "max": "P23M29D",
+            "int_rec": "P60D",
+            "int_min": "P30D"
+          }
+        ],
+        "ao_perder_oportunidade": "Se a D1 não for dada até 11m29d, a criança perde D1 e D2 (não vacinar).",
+        "contraindicacoes": [
+          {
+            "codigo": "INTUSSUSCEPCAO_OU_MALFORMACAO_TGI",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "IMUNODEFICIENCIA_GRAVE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "CORTICOIDE_DOSE_IMUNOSSUPRESSORA",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Prednisona >2 mg/kg/dia por ≥2 semanas ou equivalente/quimioterápicos."
+          },
+          {
+            "codigo": "FORA_DA_FAIXA_ETARIA",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "GASTROENTERITE_AGUDA",
+            "efeito": "ADIAR",
+            "obs": "Adiar até resolução (vômitos, diarreia, febre)."
+          },
+          {
+            "codigo": "IMUNODEFICIENCIA_GRAVE",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Imunodepressão: avaliar e vacinar mediante prescrição médica."
+          },
+          {
+            "codigo": "HIV_EXPOSTO_VERTICAL",
+            "efeito": "PRECAUCAO",
+            "obs": "Pode vacinar se sem sinais clínicos/laboratoriais de imunodepressão."
+          },
+          {
+            "codigo": "MAE_BIOLOGICO_GESTACAO",
+            "efeito": "PRECAUCAO",
+            "obs": "Mãe com imunomoduladores/imunobiológicos nos 2 últimos trimestres: NÃO contraindica."
+          },
+          {
+            "codigo": "CONVIVENTE_IMUNODEPRIMIDO",
+            "efeito": "PRECAUCAO",
+            "obs": "Conviventes de transplantados: não contraindica."
+          }
+        ],
+        "administracao": "Via oral, 1,5 mL, todo o conteúdo da bisnaga. Se regurgitar/cuspir/vomitar, NÃO repetir. Criança com sonda: administrar pausadamente ou por sonda."
+      }
+    },
+    {
+      "codigo": "VPC10",
+      "nome": "Pneumocócica 10-valente (conjugada)",
+      "secao": 6,
+      "paginas": "12-14",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "VPC10",
+        "topico": 6,
+        "nome": "Pneumocócica 10-valente (conjugada)",
+        "pag": "12-14",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P2M",
+            "max": "P4Y11M29D"
+          }
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P2M"
+          },
+          {
+            "dose": "D2",
+            "idade_ideal": "P4M",
+            "int_rec": "P60D",
+            "int_min_exc": "P30D"
+          },
+          {
+            "dose": "Reforço",
+            "idade_ideal": "P12M",
+            "int_min": "P60D",
+            "ref": "após D2",
+            "max": "P4Y11M29D"
+          }
+        ],
+        "atualizacao": [
+          {
+            "idade": "5 a 10 meses",
+            "historico": "1 dose",
+            "faca": "1 dose."
+          },
+          {
+            "idade": "5 a 10 meses",
+            "historico": "sem dose",
+            "faca": "2 doses (60 d; mín. 30 excepcional) + reforço preferencialmente aos 12 meses, 60 dias após D2; se não der, até 4a11m29d."
+          },
+          {
+            "idade": "11 meses",
+            "historico": "1 dose",
+            "faca": "1 dose."
+          },
+          {
+            "idade": "11 meses",
+            "historico": "sem dose",
+            "faca": "1 dose (respeitando 60 d; mín. 30 excepcional entre doses) + 1 reforço o mais cedo possível, 60 dias após; se não der, até 4a11m29d."
+          },
+          {
+            "idade": "12 meses a 4a11m29d",
+            "historico": "esquema básico completo (2 doses)",
+            "faca": "1 reforço (60 dias após D2); até 4a11m29d."
+          },
+          {
+            "idade": "12 meses a 4a11m29d",
+            "historico": "só 1 dose",
+            "faca": "1 reforço (60 dias após a última dose); até 4a11m29d."
+          },
+          {
+            "idade": "12 meses a 4a11m29d",
+            "historico": "sem dose",
+            "faca": "dose única."
+          },
+          {
+            "condicao": "indicação clínica especial",
+            "faca": "3 doses + reforço conforme Manual do CRIE 2023."
+          }
+        ],
+        "troca_de_produto": "Na falta do produto, pode completar com VPC13 e vice-versa.",
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          }
+        ],
+        "precaucoes": [
+          {
+            "usa_bloco": "FEBRE_AGUDA"
+          },
+          {
+            "codigo": "PREMATURO_ATE_28S",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Risco de apneia e necessidade de monitoramento respiratório; avaliar risco-benefício e melhor momento."
+          }
+        ],
+        "administracao": "IM, preferencialmente vasto lateral, 0,5 mL."
+      }
+    },
+    {
+      "codigo": "MENINGO_C",
+      "nome": "Meningocócica C (conjugada)",
+      "secao": 7,
+      "paginas": "14-15",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "MENINGO_C",
+        "topico": 7,
+        "nome": "Meningocócica C (conjugada)",
+        "pag": "14-15",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P3M",
+            "max": "P11M29D"
+          },
+          "atualizacao_ate": "P4Y11M29D"
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P3M"
+          },
+          {
+            "dose": "D2",
+            "idade_ideal": "P5M",
+            "int_rec": "P60D",
+            "int_min_exc": "P30D"
+          },
+          {
+            "dose": "Reforço (MenACWY)",
+            "idade_ideal": "P12M",
+            "int_min": "P60D",
+            "ref": "após D2",
+            "max": "P4Y11M29D",
+            "obs": "Preferencialmente com MenACWY (Tópico 11)."
+          }
+        ],
+        "atualizacao": [
+          {
+            "idade": "6 a 10 meses",
+            "historico": "1 dose",
+            "faca": "1 dose de MenC."
+          },
+          {
+            "idade": "6 a 10 meses",
+            "historico": "sem dose",
+            "faca": "2 doses de MenC (60 d; mín. 30 excepcional) + reforço aos 12 meses com MenACWY, 60 dias após D2; até 4a11m29d."
+          },
+          {
+            "idade": "11 meses",
+            "historico": "1 dose",
+            "faca": "1 dose de MenC + reforço MenACWY (60 dias após)."
+          },
+          {
+            "idade": "11 meses",
+            "historico": "sem dose",
+            "faca": "1 dose de MenC + reforço MenACWY (60 dias após)."
+          },
+          {
+            "condicao": "indicação clínica especial",
+            "faca": "Manual do CRIE 2023."
+          }
+        ],
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          },
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Menores de 2 meses."
+          }
+        ],
+        "precaucoes": [
+          {
+            "usa_bloco": "FEBRE_AGUDA"
+          },
+          {
+            "codigo": "PREMATURO_ATE_28S",
+            "efeito": "PRECAUCAO",
+            "obs": "Monitorar respiração 48 a 72 h após a série primária; NÃO suspender nem postergar (benefício elevado)."
+          }
+        ],
+        "administracao": "IM, vasto lateral, 0,5 mL."
+      }
+    },
+    {
+      "codigo": "INFLUENZA",
+      "nome": "Influenza trivalente (fragmentada, inativada)",
+      "secao": 8,
+      "paginas": "16-18",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "INFLUENZA",
+        "topico": 8,
+        "nome": "Influenza trivalente (fragmentada, inativada)",
+        "pag": "16-18",
+        "periodicidade": "ANUAL (por temporada). Disponível o ano todo; atualizar ainda durante a temporada.",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P6M",
+            "max": "P5Y11M29D"
+          },
+          "grupos": [
+            {
+              "grupo": "GESTANTE",
+              "obs": "1 dose por gestação/temporada; se não vacinou na gestação, até 45 dias de pós-parto."
+            },
+            {
+              "grupo": "IDOSO_60_MAIS",
+              "min": "P60Y",
+              "obs": "1 dose anual."
+            },
+            {
+              "grupo": "PRIORITARIOS_ESTRATEGIA_ANUAL",
+              "lista": [
+                "puérperas até 45 dias",
+                "povos indígenas",
+                "quilombolas",
+                "pessoas em situação de rua",
+                "trabalhadores da saúde",
+                "professores de ensino básico e superior",
+                "forças de segurança e salvamento",
+                "forças armadas",
+                "pessoas com deficiência permanente",
+                "caminhoneiros",
+                "trabalhadores de transporte coletivo rodoviário urbano e de longo curso",
+                "trabalhadores portuários",
+                "trabalhadores dos correios",
+                "população privada de liberdade e funcionários do sistema prisional",
+                "adolescentes e jovens de 12 a 21 anos em medidas socioeducativas",
+                "pessoas com doenças crônicas não transmissíveis e outras condições clínicas especiais, qualquer idade"
+              ]
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "Criança, primovacinação",
+            "regra": "2 doses com intervalo de 30 dias."
+          },
+          {
+            "dose": "Criança com >=1 dose em anos anteriores",
+            "regra": "dose única por temporada."
+          },
+          {
+            "dose": "Gestante / idoso / demais prioritários",
+            "regra": "1 dose por temporada."
+          }
+        ],
+        "volume": {
+          "6m a 2a": "0,25 mL",
+          "3a a 8a11m29d": "0,5 mL",
+          ">=9 anos": "0,5 mL"
+        },
+        "contraindicacoes": [
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Menores de 6 meses."
+          },
+          {
+            "codigo": "ANAFILAXIA_VACINA_ANTERIOR",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Anafilaxia grave após doses anteriores: encaminhar para avaliação especializada."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "FEBRE_AGUDA_MOD_GRAVE",
+            "efeito": "ADIAR"
+          },
+          {
+            "codigo": "COVID_CONFIRMADO",
+            "efeito": "ADIAR",
+            "obs": "Adiar até melhora do quadro."
+          },
+          {
+            "codigo": "ALERGIA_OVO_URTICARIA",
+            "efeito": "PRECAUCAO",
+            "obs": "Vacinar sem cuidados especiais."
+          },
+          {
+            "codigo": "ALERGIA_OVO_ANAFILAXIA",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Vacinar em ambiente de urgência/emergência, preferencialmente sob supervisão médica."
+          },
+          {
+            "codigo": "SGB_ATE_42D_APOS_INFLUENZA",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Avaliação criteriosa de risco-benefício."
+          },
+          {
+            "codigo": "CONVIVENTE_IMUNODEPRIMIDO",
+            "efeito": "PRECAUCAO",
+            "obs": "Vacinação recomendada além das de rotina."
+          }
+        ],
+        "administracao": "IM ou SC; <2 anos vasto lateral, >=2 anos deltoide."
+      }
+    },
+    {
+      "codigo": "COVID19",
+      "nome": "COVID-19 (RNAm)",
+      "secao": 9,
+      "paginas": "18-20",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "COVID19",
+        "topico": 9,
+        "nome": "COVID-19 (RNAm)",
+        "pag": "18-20",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P6M",
+            "max": "P4Y11M29D"
+          },
+          "grupos": [
+            {
+              "grupo": "GESTANTE"
+            },
+            {
+              "grupo": "IDOSO_60_MAIS",
+              "min": "P60Y"
+            },
+            {
+              "grupo": "ESPECIAIS_ESTRATEGIA_ANUAL",
+              "lista": [
+                "instituições de longa permanência",
+                "imunocomprometidos",
+                "indígenas (em e fora de terra indígena)",
+                "ribeirinhos",
+                "quilombolas",
+                "puérperas não vacinadas na gestação",
+                "trabalhadores da saúde",
+                "pessoas com deficiência permanente",
+                "pessoas com comorbidades",
+                "privados de liberdade e funcionários do sistema prisional",
+                "adolescentes/jovens em medidas socioeducativas",
+                "pessoas em situação de rua",
+                "trabalhadores dos correios"
+              ]
+            }
+          ]
+        },
+        "esquema_basico_criancas_6m_a_4a11m29d": [
+          {
+            "produto": "Pfizer (Comirnaty)",
+            "doses": "3 doses aos 6, 7 e 9 meses",
+            "intervalos": "4 semanas D1→D2; 8 semanas D2→D3"
+          },
+          {
+            "produto": "Moderna (Spikevax)",
+            "doses": "2 doses aos 6 e 7 meses",
+            "intervalos": "4 semanas"
+          },
+          {
+            "condicao": "IMUNODEFICIENCIA_GRAVE/IMUNOCOMPROMETIDO",
+            "doses": "3 doses (6, 7, 9 meses) independente do imunizante",
+            "intervalos": "mín. 4 semanas D1→D2; 8 semanas D2→D3"
+          }
+        ],
+        "atualizacao": "Se não iniciou/completou até 9 meses, pode ser completado até 4a11m29d respeitando intervalos (4 sem D1→D2; 8 sem D2→D3).",
+        "doses_periodicas": [
+          {
+            "grupo": "IDOSO_60_MAIS",
+            "regra": "2 doses com intervalo de 6 meses, independente de doses anteriores."
+          },
+          {
+            "grupo": "GESTANTE",
+            "regra": "1 dose a cada gestação, qualquer idade/fase gestacional, mín. 6 meses após a última dose."
+          },
+          {
+            "grupo": "IMUNOCOMPROMETIDO (adulto)",
+            "regra": "2 doses com intervalo de 6 meses."
+          },
+          {
+            "grupo": "CRIANCA_IMUNOCOMPROMETIDA após esquema básico",
+            "regra": "2 doses periódicas, mín. 6 meses entre elas, a partir de 6 meses da última dose."
+          },
+          {
+            "grupo": "CRIANCA com comorbidade, indígena, quilombola, ribeirinha após esquema básico",
+            "regra": "1 dose periódica ao ano, mín. 6 meses da última dose."
+          }
+        ],
+        "volume": {
+          "Pfizer 6m a 4a11m29d tampa vinho (diluir)": "0,2 mL",
+          "Pfizer 6m a 4a11m29d tampa amarela (diluir)": "0,3 mL",
+          "Pfizer 5a a 11a11m29d tampa azul (não diluir)": "0,3 mL",
+          "Pfizer >=12 anos tampa cinza (não diluir)": "0,3 mL",
+          "Moderna 6m a 11a11m29d": "0,25 mL",
+          "Moderna >=12 anos": "0,5 mL"
+        },
+        "contraindicacoes": [
+          {
+            "codigo": "HIPERSENSIBILIDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Reação de hipersensibilidade grave a qualquer componente."
+          },
+          {
+            "codigo": "ANAFILAXIA_VACINA_ANTERIOR",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Não administrar doses subsequentes daquela vacina."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "DOENCA_AGUDA_INICIO_CRONICA",
+            "efeito": "ADIAR",
+            "obs": "Febre, doença aguda ou início agudo de doença crônica: adiar até resolução."
+          }
+        ],
+        "administracao": "IM; <2 anos vasto lateral, >=2 anos deltoide."
+      }
+    },
+    {
+      "codigo": "FEBRE_AMARELA",
+      "nome": "Febre amarela (atenuada)",
+      "secao": 10,
+      "paginas": "20-26",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "FEBRE_AMARELA",
+        "topico": 10,
+        "nome": "Febre amarela (atenuada)",
+        "pag": "20-26",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P9M",
+            "max": "P59Y11M29D"
+          },
+          "excecoes": [
+            {
+              "grupo": "CRIANCA_6_A_8_MESES",
+              "min": "P6M",
+              "max": "P8M29D",
+              "obs": "Só em transmissão ativa com alto risco, sem possibilidade de afastamento; risco-benefício; vacinar 10 dias antes de deslocamento. É 'dose zero', não válida para rotina; depois seguir esquema (dose aos 9 meses e reforço aos 4 anos, mín. 30 dias entre doses)."
+            },
+            {
+              "grupo": "IDOSO_60_MAIS",
+              "min": "P60Y",
+              "obs": "Somente sem histórico vacinal E residente/viajante para área com transmissão ativa, ≥10 dias antes, avaliação caso a caso (NT 39/2025)."
+            },
+            {
+              "grupo": "GESTANTE",
+              "obs": "Somente se impossível adiar, residente/viajante em área de risco, com avaliação de risco-benefício do serviço."
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P9M"
+          },
+          {
+            "dose": "Reforço",
+            "idade_ideal": "P4Y",
+            "int_min": "P30D",
+            "ref": "após D1"
+          }
+        ],
+        "quadro_2_atualizacao": [
+          {
+            "faixa": "9m a 4a11m29d",
+            "historico": "qualquer",
+            "faca": "1 dose aos 9 meses + reforço aos 4 anos; mín. 30 dias entre doses."
+          },
+          {
+            "faixa": ">=5 anos",
+            "historico": "2 doses antes dos 5 anos",
+            "faca": "Completo."
+          },
+          {
+            "faixa": ">=5 anos",
+            "historico": "1 dose antes dos 5 anos",
+            "faca": "1 reforço (mín. 30 dias)."
+          },
+          {
+            "faixa": ">=5 anos",
+            "historico": "1 dose recebida a partir dos 5 anos",
+            "faca": "Completo."
+          },
+          {
+            "faixa": "5 a 59 anos",
+            "historico": "sem histórico",
+            "faca": "1 dose."
+          },
+          {
+            "faixa": "qualquer",
+            "historico": "apenas dose fracionada (2018)",
+            "faca": "1 reforço com dose padrão (NT 6/2026)."
+          },
+          {
+            "faixa": ">=60 anos",
+            "historico": "1 dose >=5 anos",
+            "faca": "Considerar vacinado."
+          },
+          {
+            "faixa": ">=60 anos",
+            "historico": "1 dose antes dos 5 anos",
+            "faca": "Administrar 1 dose (caso a caso)."
+          },
+          {
+            "faixa": ">=60 anos",
+            "historico": "2 doses antes dos 5 anos",
+            "faca": "Considerar vacinado."
+          },
+          {
+            "faixa": "gestante em exceção",
+            "historico": "sem comprovação, ou 1 dose antes dos 5 anos, ou só dose fracionada 2018",
+            "faca": "1 dose; viajante: ≥10 dias antes da viagem."
+          }
+        ],
+        "cd4_quadro_3": {
+          "regra": "AUSENTE → vacinar; MODERADA → avaliar risco-benefício; GRAVE → contraindicada (adiar até reconstituição imune com TARV, se possível).",
+          "faixas": {
+            "<12m": {
+              "ausente": ">=1500 (>=34%)",
+              "moderada": "750-1499 (26-33%)",
+              "grave": "<750 (<26%)"
+            },
+            "1 a 5a": {
+              "ausente": ">=1000 (>=30%)",
+              "moderada": "500-999 (22-29%)",
+              "grave": "<500 (<22%)"
+            },
+            "6 a 12a": {
+              "ausente": ">=500 (>=26%)",
+              "moderada": "200-499 (14-25%)",
+              "grave": "<200 (<14%)"
+            },
+            ">=13a": {
+              "ausente": ">=350",
+              "moderada": "200-350",
+              "grave": "<200"
+            }
+          }
+        },
+        "situacoes_especiais_quadro_4": [
+          {
+            "codigo": "DOENCA_FALCIFORME",
+            "regra": "Sem hidroxiureia: vacinar. Com hidroxiureia: vacinar se neutrófilos >1.500/mm³."
+          },
+          {
+            "codigo": "GESTANTE",
+            "regra": "Vacinar em qualquer período gestacional, se alto risco de exposição."
+          },
+          {
+            "codigo": "LACTANTE_BEBE_MENOR_6M",
+            "regra": "Vacinar se alto risco e suspender amamentação por 10 dias."
+          }
+        ],
+        "contraindicacoes": [
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Menores de 6 meses (risco de meningoencefalite)."
+          },
+          {
+            "codigo": "NEOPLASIA_MALIGNA",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "TRANSPLANTE_ORGAO_SOLIDO",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "IMUNODEFICIENCIA_PRIMARIA",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "HIV_SINTOMATICO_OU_IMUNODEPRESSAO",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Imunodeficiência secundária (neoplasias, AIDS, HIV com comprometimento imune)."
+          },
+          {
+            "codigo": "ANAFILAXIA_VACINA_ANTERIOR",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Anafilaxia grave a substâncias da vacina; em risco epidemiológico elevado analisar risco-benefício."
+          },
+          {
+            "codigo": "DOENCA_TIMO",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "DOENCA_FALCIFORME_HIDROXIUREIA",
+            "condicao_extra": "NEUTROFILOS_MENOR_1500",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "CORTICOIDE_DOSE_IMUNOSSUPRESSORA",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Prednisona 2 mg/kg/dia (até 10 kg) ou 20 mg/dia (adultos) por mais de 14 dias."
+          },
+          {
+            "codigo": "IMUNOSSUPRESSOR_BIOLOGICO_EM_USO",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Imunobiológicos (infliximabe, etanercepte, golimumabe, certolizumabe, abatacepte, belimumabe, ustequinumabe, canaquinumabe, tocilizumabe, rituximabe, maraviroc). Se interrompido: avaliação médica para definir intervalo (CRIE)."
+          },
+          {
+            "codigo": "DOENCA_REUMATOLOGICA",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "TRANSPLANTE_MEDULA_TCTH",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Listado como contraindicação; precaução diz avaliar por risco epidemiológico após mín. 24 meses."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "HIPERSENSIBILIDADE_OVO_GELATINA",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Vacinar só após avaliação médica e em ambiente hospitalar."
+          },
+          {
+            "codigo": "HIV_ASSINTOMATICO_SEM_IMUNODEPRESSAO",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Avaliar carga viral, CD4 e se assintomático; sem alteração imune e sem sinais clínicos: vacinar o mais cedo possível."
+          },
+          {
+            "codigo": "ESAVI_FAMILIAR_PROXIMO",
+            "efeito": "AVALIACAO_MEDICA"
+          },
+          {
+            "codigo": "LACTANTE_BEBE_MENOR_6M",
+            "efeito": "ADIAR",
+            "obs": "Evitar/postergar até o bebê completar 6 meses; se impossível, suspender amamentação por 10 dias."
+          },
+          {
+            "codigo": "GESTANTE",
+            "efeito": "AVALIACAO_MEDICA"
+          }
+        ],
+        "simultaneidade": "Ver regras_gerais_entre_vacinas.quadro_7 (SCR/SCRV <2 anos: 30 dias, mín. 15 excepcional; ≥2 anos e varicela: simultâneas ou 30 dias). Dose simultânea é VÁLIDA, não revacinar.",
+        "administracao": "Exclusivamente SC, 0,5 mL, preferencialmente deltoide."
+      }
+    },
+    {
+      "codigo": "MENINGO_ACWY",
+      "nome": "Meningocócica ACWY (conjugada)",
+      "secao": 11,
+      "paginas": "26-28",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "MENINGO_ACWY",
+        "topico": 11,
+        "nome": "Meningocócica ACWY (conjugada)",
+        "pag": "26-28",
+        "elegibilidade": {
+          "rotina": [
+            {
+              "grupo": "CRIANCA",
+              "idade_ideal": "P12M",
+              "min": "P12M",
+              "max": "P4Y11M29D"
+            },
+            {
+              "grupo": "ADOLESCENTE",
+              "min": "P11Y",
+              "max": "P14Y11M29D",
+              "obs": "ASSUNÇÃO: texto diz 'entre 11 e 14 anos'."
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "Reforço criança",
+            "idade_ideal": "P12M",
+            "int_min": "P60D",
+            "ref": "após D2 de MenC",
+            "max": "P4Y11M29D"
+          },
+          {
+            "dose": "Adolescente",
+            "faixa": "11 a 14 anos",
+            "regra": "1 dose ou reforço conforme situação vacinal."
+          }
+        ],
+        "atualizacao_crianca_12m_a_4a11m29d": [
+          {
+            "historico": "esquema básico MenC completo, sem reforço",
+            "faca": "Reforço."
+          },
+          {
+            "historico": "apenas 1 dose",
+            "faca": "1 dose de reforço."
+          },
+          {
+            "historico": "sem comprovação",
+            "faca": "Dose única."
+          }
+        ],
+        "bloqueio": "Surto com sorogrupo conhecido por cultura/PCR e decisão conjunta das 3 esferas; estratégia (indiscriminada/seletiva) definida pela análise epidemiológica.",
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "FEBRE_AGUDA_MOD_GRAVE",
+            "efeito": "ADIAR"
+          },
+          {
+            "codigo": "GESTANTE",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Não recomendada sem orientação médica; avaliar risco-benefício."
+          },
+          {
+            "codigo": "LACTANTE",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Idem."
+          }
+        ],
+        "administracao": "IM, 0,5 mL; coxa anterolateral ou deltoide conforme massa muscular."
+      }
+    },
+    {
+      "codigo": "SCR",
+      "nome": "Tríplice viral (sarampo, caxumba, rubéola) - SCR",
+      "secao": 12,
+      "paginas": "28-30",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "SCR",
+        "topico": 12,
+        "nome": "Tríplice viral (sarampo, caxumba, rubéola) - SCR",
+        "pag": "28-30",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P12M",
+            "max": "P59Y11M29D"
+          },
+          "grupos": [
+            {
+              "grupo": "TRABALHADOR_SAUDE",
+              "obs": "Qualquer idade. 2 doses, mín. 30 dias entre elas; ≥60 anos sem histórico completo: avaliar risco-benefício."
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P12M"
+          },
+          {
+            "dose": "D2",
+            "idade_ideal": "P15M",
+            "int_rec": "P30D",
+            "int_min_exc": "P15D",
+            "obs": "D2 simultânea com a D1 da varicela, em sítios distintos."
+          }
+        ],
+        "atualizacao": [
+          {
+            "faixa": "12 meses a 29 anos",
+            "faca": "Iniciar/completar 2 doses; intervalo 30 dias (mín. 15 excepcional). Vacinada = 2 doses comprovadas."
+          },
+          {
+            "faixa": "30 a 59 anos",
+            "faca": "1 dose. Vacinada = 1 dose comprovada."
+          },
+          {
+            "faixa": "trabalhador de saúde",
+            "faca": "2 doses independente da idade, mín. 30 dias."
+          }
+        ],
+        "bloqueio_sarampo_rubeola": {
+          "pag": 30,
+          "regras": [
+            "Contatos a partir de 6 meses: avaliar cartão e atualizar conforme calendário.",
+            "Criança de 6 a 11 meses em situação de risco: 'dose zero' (não válida para cobertura de rotina); manter agenda normal depois.",
+            "Excepcionalmente (contato de caso suspeito/positivo de sarampo): idosos ≥60 anos, avaliação caso a caso.",
+            "Contato que recebeu SCR/SCRV há <30 dias: não precisa dose no bloqueio.",
+            "Contato com esquema completo de SCR/SCRV: não vacinar no bloqueio."
+          ]
+        },
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          },
+          {
+            "codigo": "GESTANTE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Mesmo em surto. Vacinação inadvertida: não interromper gravidez, acompanhar no pré-natal."
+          },
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Menores de 6 meses (até 5m29d), mesmo em surto."
+          },
+          {
+            "codigo": "IMUNODEFICIENCIA_GRAVE",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Avaliação do serviço quanto ao risco-benefício."
+          },
+          {
+            "codigo": "ALERGIA_PROTEINA_LEITE",
+            "efeito": "PRECAUCAO",
+            "obs": "NÃO usar SCR do Serum Institute of India (contém lactoalbumina). Sem SCR isenta: usar tetraviral (sem proteína do leite) nas duas doses (NT 49/2025)."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "MULHER_IDADE_FERTIL",
+            "efeito": "PRECAUCAO",
+            "obs": "Evitar gravidez por pelo menos 1 mês."
+          },
+          {
+            "codigo": "DOACAO_SANGUE_ORGAO_PLANEJADA",
+            "efeito": "PRECAUCAO",
+            "obs": "Aguardar 4 semanas após a vacina para doar; orientar doar antes."
+          },
+          {
+            "codigo": "SUSPEITA_SARAMPO_CAXUMBA_RUBEOLA",
+            "efeito": "ADIAR"
+          },
+          {
+            "codigo": "FEBRE_AGUDA_MOD_GRAVE",
+            "efeito": "ADIAR",
+            "obs": "Doença febril aguda grave."
+          },
+          {
+            "codigo": "HISTORICO_CONVULSAO_PESSOAL_FAMILIAR",
+            "efeito": "PRECAUCAO",
+            "obs": "Administrar com cautela (também histórico alérgico)."
+          },
+          {
+            "codigo": "HIV_ASSINTOMATICO_SEM_IMUNODEPRESSAO",
+            "efeito": "PRECAUCAO",
+            "obs": "Conforme o grau de imunodepressão."
+          },
+          {
+            "codigo": "RECEBEU_IMUNOGLOBULINA_OU_HEMODERIVADO",
+            "efeito": "ADIAR",
+            "obs": "Pelo menos 3 meses (ver Quadros 9 e 10 para prazos específicos)."
+          },
+          {
+            "codigo": "DOENCA_AUTOIMUNE",
+            "efeito": "AVALIACAO_MEDICA"
+          },
+          {
+            "codigo": "CONVIVENTE_IMUNODEPRIMIDO",
+            "efeito": "PRECAUCAO",
+            "obs": "Vacinação recomendada."
+          }
+        ],
+        "administracao": "SC, 0,5 mL, preferencialmente deltoide."
+      }
+    },
+    {
+      "codigo": "VARICELA",
+      "nome": "Varicela monovalente (atenuada)",
+      "secao": 13,
+      "paginas": "31-34",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "VARICELA",
+        "topico": 13,
+        "nome": "Varicela monovalente (atenuada)",
+        "pag": "31-34",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P15M",
+            "max": "P6Y11M29D",
+            "condicao": "sem história pregressa da doença ou na dúvida"
+          },
+          "grupos": [
+            {
+              "grupo": "POVOS_INDIGENAS",
+              "min": "P15M",
+              "max": null,
+              "obs": "Sem limite máximo de idade."
+            },
+            {
+              "grupo": "TRABALHADOR_SAUDE",
+              "obs": "Sem história pregressa ou na dúvida, qualquer idade; 2 doses, 8 semanas (mín. 4 excepcional)."
+            },
+            {
+              "grupo": "IDOSO_60_MAIS",
+              "obs": "Suscetíveis: avaliação de risco-benefício caso a caso."
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P15M"
+          },
+          {
+            "dose": "D2",
+            "idade_ideal": "P4Y"
+          }
+        ],
+        "intervalos_entre_doses": [
+          {
+            "faixa": "1 a 12 anos",
+            "int_rec": "P3M"
+          },
+          {
+            "faixa": ">=13 anos",
+            "int_rec": "P8W",
+            "int_min_exc": "P4W"
+          }
+        ],
+        "alternativa": "Se faltar varicela monovalente, usar tetraviral. D1 e D2 com tetraviral = esquema completo para sarampo, caxumba, rubéola e varicela.",
+        "atualizacao": "População geral: até 6a11m29d, 2 doses conforme histórico. Indígenas: sem limite de idade.",
+        "surto_creche_hospital_aldeia": {
+          "pag": "33-34",
+          "contatos_sem_historico_vacinal_ou_duvida": [
+            {
+              "perfil": "<9 meses, gestante, imunodeprimido",
+              "faca": "Imunoglobulina antivaricela até 96 h do contato."
+            },
+            {
+              "perfil": "9 meses a 11m29d",
+              "faca": "Dose zero de varicela monovalente (sem validade p/ rotina); se indisponível, imunoglobulina antivaricela-zóster em até 96 h."
+            },
+            {
+              "perfil": "12 a 14 meses com SCR prévia",
+              "faca": "Antecipar dose de varicela respeitando 30 dias (15 excepcional); agendar demais doses na agenda oportuna."
+            },
+            {
+              "perfil": "15 meses a <7 anos sem dose",
+              "faca": "Atualizar conforme calendário."
+            },
+            {
+              "perfil": ">=7 anos não vacinado",
+              "faca": "1ª dose; 2ª dose: 3 meses (até 12 anos) ou 8 semanas, mín. 4 excepcional (>=13 anos)."
+            },
+            {
+              "perfil": "Trabalhador da saúde pós-exposição",
+              "faca": "Vacinar o mais cedo possível, no máximo 120 h após exposição."
+            }
+          ]
+        },
+        "contraindicacoes": [
+          {
+            "codigo": "GESTANTE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Vacinação inadvertida: não interromper gravidez, acompanhar (ESAVI)."
+          },
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Menores de 9 meses."
+          },
+          {
+            "codigo": "IMUNODEFICIENCIA_GRAVE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Imunodeprimidos, exceto casos previstos nas indicações (CRIE)."
+          },
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "MULHER_IDADE_FERTIL",
+            "efeito": "PRECAUCAO",
+            "obs": "Evitar gravidez por pelo menos 1 mês."
+          },
+          {
+            "codigo": "ANTICOAGULACAO_AAS_PREVISTO",
+            "efeito": "PRECAUCAO",
+            "obs": "Não usar AAS nos 45 dias seguintes."
+          },
+          {
+            "codigo": "RECEBEU_IMUNOGLOBULINA_OU_HEMODERIVADO",
+            "efeito": "ADIAR",
+            "obs": "Respeitar intervalo mínimo (CRIE tabela 5 / Quadros 9 e 10)."
+          },
+          {
+            "codigo": "IMUNOSSUPRESSOR_BIOLOGICO_EM_USO",
+            "efeito": "ADIAR",
+            "obs": "3 a 6 meses após suspender terapia imunodepressora; 1 mês após corticoterapia."
+          },
+          {
+            "codigo": "CONVIVENTE_IMUNODEPRIMIDO",
+            "efeito": "PRECAUCAO",
+            "obs": "Vacinação recomendada."
+          }
+        ],
+        "administracao": "SC, deltoide, 0,5 mL. Idade mínima por produto: Butantan/GSK ≥9 meses; Butantan/MSD ≥12 meses; Green Cross e SK Bioscience 12 meses a 12 anos; Sinovac a partir de 12 meses (verificar bula)."
+      }
+    },
+    {
+      "codigo": "DTP",
+      "nome": "DTP (difteria, tétano e pertussis)",
+      "secao": 14,
+      "paginas": "34-35",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "DTP",
+        "topico": 14,
+        "nome": "DTP (difteria, tétano e pertussis)",
+        "pag": "34-35",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P15M",
+            "max": "P6Y11M29D"
+          }
+        },
+        "pre_requisito": "Esquema básico com 3 doses de penta (Tópico 3).",
+        "doses": [
+          {
+            "dose": "R1",
+            "idade_ideal": "P15M",
+            "int_min": "P6M",
+            "ref": "após D3 da penta"
+          },
+          {
+            "dose": "R2",
+            "idade_ideal": "P4Y",
+            "int_min": "P6M",
+            "ref": "após R1"
+          }
+        ],
+        "depois": "A cada 10 anos após R2: 1 dose de dT (5 anos se exposição a risco de difteria/tétano) – Tópico 17.",
+        "atualizacao": [
+          {
+            "se": "idade até 6a11m29d",
+            "faca": "Reforços até 6a11m29d, mín. 6 meses após a 3ª dose da penta e 6 meses entre reforços."
+          },
+          {
+            "se": "6 anos sem reforços",
+            "faca": "R1 o mais cedo possível antes dos 7 anos. Se não der para fazer R2 antes dos 7: agendar 1 dose de dT para 10 anos após R1; a criança fica dispensada de R2 com DTP."
+          }
+        ],
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          },
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "A partir de 7 anos."
+          },
+          {
+            "codigo": "NEUROLOGICO_EM_ATIVIDADE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "CONVULSAO_72H_POS_DOSE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "HHE_48H_POS_DOSE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "ENCEFALOPATIA_7D_POS_DOSE",
+            "efeito": "CONTRAINDICADA"
+          }
+        ],
+        "precaucoes": [
+          {
+            "usa_bloco": "FEBRE_AGUDA"
+          },
+          {
+            "codigo": "CHORO_INCONSOLAVEL_OU_FEBRE_39_5",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Vacinas especiais disponíveis na RIE (CRIE 2023; Portaria GM/MS 6.623/2025)."
+          }
+        ],
+        "administracao": "IM, 0,5 mL; <2 anos vasto lateral, >=2 anos deltoide."
+      }
+    },
+    {
+      "codigo": "HEPATITE_A",
+      "nome": "Hepatite A (inativada)",
+      "secao": 15,
+      "paginas": "36-37",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "HEPATITE_A",
+        "topico": 15,
+        "nome": "Hepatite A (inativada)",
+        "pag": "36-37",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P15M",
+            "max": "P4Y11M29D"
+          }
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P15M"
+          }
+        ],
+        "atualizacao": "1 dose o mais breve possível se perdeu os 15 meses; disponível até 4a11m29d.",
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          },
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Menores de 12 meses."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "NEOPLASIA_MALIGNA",
+            "efeito": "PRECAUCAO",
+            "obs": "Resposta imunológica pode ser insuficiente (também em imunossupressão/imunocomprometimento)."
+          },
+          {
+            "codigo": "IMUNOSSUPRESSOR_BIOLOGICO_EM_USO",
+            "efeito": "PRECAUCAO"
+          }
+        ],
+        "administracao": "IM, 0,5 mL (dose pediátrica), região anterolateral da coxa; SC em discrasias sanguíneas."
+      }
+    },
+    {
+      "codigo": "PNEUMO_23",
+      "nome": "Pneumocócica 23-valente (polissacarídica)",
+      "secao": 16,
+      "paginas": "37-38",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "PNEUMO_23",
+        "topico": 16,
+        "nome": "Pneumocócica 23-valente (polissacarídica)",
+        "pag": "37-38",
+        "elegibilidade": {
+          "grupos": [
+            {
+              "grupo": "GERAL_EXCETO_INDIGENAS",
+              "min": "P60Y",
+              "condicao": "Não vacinados que vivem acamados e/ou institucionalizados (casas geriátricas, hospitais, ILPI, casas de repouso)."
+            },
+            {
+              "grupo": "INDIGENAS",
+              "min": "P5Y",
+              "condicao": "Sem comprovação vacinal com pneumocócicas conjugadas."
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "regra": "—"
+          },
+          {
+            "dose": "D2",
+            "int_min": "P5Y",
+            "ref": "após D1"
+          }
+        ],
+        "atualizacao": [
+          {
+            "historico": "1 dose",
+            "faca": "1 dose, respeitando 5 anos de intervalo."
+          },
+          {
+            "historico": "sem histórico",
+            "faca": "2 doses, com atenção ao intervalo mínimo."
+          },
+          {
+            "historico": "2 doses",
+            "faca": "Vacinado em qualquer idade; sem 3ª dose."
+          }
+        ],
+        "contraindicacoes": [
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Menores de 2 anos."
+          },
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "IMUNODEFICIENCIA_GRAVE",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Condições clínicas especiais: outras indicações no CRIE 2023."
+          }
+        ],
+        "administracao": "IM (SC em doença hemorrágica), deltoide ou coxa anterolateral, 0,5 mL. Regra VPC13 x VPP23 em regras_gerais_entre_vacinas."
+      }
+    },
+    {
+      "codigo": "dT",
+      "nome": "Dupla adulto (difteria e tétano) - dT",
+      "secao": 17,
+      "paginas": "38-39",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "dT",
+        "topico": 17,
+        "nome": "Dupla adulto (difteria e tétano) - dT",
+        "pag": "38-39",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P7Y",
+            "max": null
+          }
+        },
+        "nota": "Profissionais de saúde (qualquer área), parteiras tradicionais, estagiários de maternidade/UTI neonatal e gestantes usam dTpa (Tópico 20) no lugar da dT.",
+        "doses": [
+          {
+            "dose": "Esquema básico",
+            "regra": "3 doses de vacina com toxoide diftérico e tetânico; intervalo 60 dias (mín. 30 em situações especiais)."
+          },
+          {
+            "dose": "Reforço",
+            "regra": "1 dose a cada 10 anos após a última dose com componente diftérico/tetânico; antecipar para 5 anos em exposição a risco de difteria ou tétano."
+          }
+        ],
+        "atualizacao": "Sem esquema básico completo: iniciar/completar as 3 doses com dT; depois reforço a cada 10 anos (5 se risco).",
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          },
+          {
+            "codigo": "NEUROPATIA_PLEXO_BRAQUIAL",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Reações neurológicas como neuropatia do plexo braquial."
+          },
+          {
+            "codigo": "SGB_HISTORICO",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Avaliação criteriosa de risco-benefício."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "REACAO_ARTHUS",
+            "efeito": "ADIAR",
+            "obs": "Observar 10 anos após a última dose para o reforço."
+          },
+          {
+            "usa_bloco": "FEBRE_AGUDA"
+          }
+        ],
+        "administracao": "IM, deltoide, 0,5 mL."
+      }
+    },
+    {
+      "codigo": "HPV4",
+      "nome": "HPV 6, 11, 16 e 18 (recombinante) - HPV4",
+      "secao": 18,
+      "paginas": "39-42",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "HPV4",
+        "topico": 18,
+        "nome": "HPV 6, 11, 16 e 18 (recombinante) - HPV4",
+        "pag": "39-42",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P9Y",
+            "max": "P14Y11M29D"
+          }
+        },
+        "doses": [
+          {
+            "dose": "D1 (dose única)",
+            "regra": "1 dose para meninas e meninos não vacinados de 9 a 14a11m29d."
+          }
+        ],
+        "atualizacao": "Adolescentes sem histórico de HPV de 15 a 19a11m29d: 1 dose única, por estratégia de resgate conforme organização do estado.",
+        "grupos_prioritarios_com_prescricao_medica": [
+          {
+            "grupo": "IMUNODEPRIMIDOS 9-45 anos (IDP/erro inato, imunossupressores, HIV/aids, transplantados órgão sólido e medula, oncológicos)",
+            "esquema": "3 doses: 0, 2 e 6 meses"
+          },
+          {
+            "grupo": "PAPILOMATOSE RESPIRATÓRIA RECORRENTE (CID B97.7), a partir de 2 anos",
+            "esquema": "3 doses: 0, 2 e 6 meses; prescrição médica; <18 anos: autorização dos responsáveis"
+          },
+          {
+            "grupo": "USUÁRIOS DE PrEP 15-45 anos (CID Z20.6)",
+            "esquema": "3 doses: 0, 2 e 6 meses; comprovar PrEP"
+          },
+          {
+            "grupo": "VÍTIMAS DE ABUSO SEXUAL 9 a 14a11m29d",
+            "esquema": "2 doses: 0 e 6 meses"
+          },
+          {
+            "grupo": "VÍTIMAS DE ABUSO SEXUAL 15-45 anos",
+            "esquema": "3 doses: 0, 2 e 6 meses"
+          }
+        ],
+        "abuso_sexual_fluxo": "Serviço com sala de vacina: atualizar imediatamente. Sem sala: encaminhar à UBS de referência sinalizando CID T74.2. Saúde indígena: DSEI organiza logística e registra a dose (CID T74.2).",
+        "contraindicacoes": [
+          {
+            "codigo": "GESTANTE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Se engravidar após dose: só pré-natal; gestante de grupo prioritário com doses adicionais: suspender e completar no pós-parto."
+          },
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "LACTANTE",
+            "efeito": "PRECAUCAO",
+            "obs": "Pode vacinar."
+          }
+        ],
+        "administracao": "IM, deltoide ou coxa anterolateral superior, 0,5 mL."
+      }
+    },
+    {
+      "codigo": "DENGUE",
+      "nome": "Dengue (atenuada)",
+      "secao": 19,
+      "paginas": "42-44",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "DENGUE",
+        "topico": 19,
+        "nome": "Dengue (atenuada)",
+        "pag": "42-44",
+        "elegibilidade": {
+          "rotina": {
+            "min": "P10Y",
+            "max": "P14Y11M29D"
+          }
+        },
+        "doses": [
+          {
+            "dose": "D1",
+            "idade_ideal": "P10Y"
+          },
+          {
+            "dose": "D2",
+            "int_min": "P3M",
+            "ref": "após D1",
+            "obs": "Sem prazo máximo para completar esquema iniciado na faixa etária; completar o mais rápido possível."
+          }
+        ],
+        "regras": [
+          "Não intercambiar produtos (sem dados de segurança/imunogenicidade).",
+          "Infecção por dengue ANTES do esquema: aguardar 6 meses para iniciar.",
+          "Infecção APÓS D1: manter intervalo D1→D2, desde que D2 não seja <30 dias do início da doença; não reiniciar."
+        ],
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          },
+          {
+            "codigo": "IMUNODEFICIENCIA_GRAVE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Congênita ou adquirida, incl. quimioterapia ou corticoide em dose alta nas 4 semanas anteriores."
+          },
+          {
+            "codigo": "HIV_SINTOMATICO_OU_IMUNODEPRESSAO",
+            "efeito": "CONTRAINDICADA",
+            "obs": "HIV sintomático, ou assintomático com função imune comprometida."
+          },
+          {
+            "codigo": "GESTANTE",
+            "efeito": "CONTRAINDICADA"
+          },
+          {
+            "codigo": "LACTANTE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Se vacinada inadvertidamente amamentando bebê ≤6 meses: suspender aleitamento por 15 dias."
+          },
+          {
+            "codigo": "IDADE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Menores de 4 anos e/ou a partir de 60 anos."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "DENGUE_RECENTE",
+            "efeito": "ADIAR",
+            "obs": "Aguardar 6 meses para iniciar."
+          },
+          {
+            "codigo": "FEBRE_AGUDA_MOD_GRAVE",
+            "efeito": "ADIAR",
+            "obs": "Infecção leve (resfriado) não adia."
+          },
+          {
+            "codigo": "FA_CHIK_ZIKA_RECENTE",
+            "efeito": "ADIAR",
+            "obs": "Aguardar 30 dias após a recuperação."
+          },
+          {
+            "codigo": "RECEBEU_IMUNOGLOBULINA_OU_HEMODERIVADO",
+            "efeito": "ADIAR",
+            "obs": "Esperar 3 meses; se impossível, mínimo 6 semanas após o término."
+          },
+          {
+            "codigo": "MULHER_IDADE_FERTIL",
+            "efeito": "PRECAUCAO",
+            "obs": "Evitar gravidez por 30 dias (a partir da menarca)."
+          },
+          {
+            "codigo": "TROMBOCITOPENIA_OU_COAGULOPATIA",
+            "efeito": "PRECAUCAO",
+            "obs": "Cautela por risco de sangramento no local."
+          },
+          {
+            "codigo": "DOENCA_CRONICA",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Dados de segurança limitados em condições crônicas."
+          }
+        ],
+        "administracao": "Exclusivamente SC (nunca IM ou ID), deltoide, 0,5 mL."
+      }
+    },
+    {
+      "codigo": "dTpa",
+      "nome": "Tríplice bacteriana acelular do adulto - dTpa",
+      "secao": 20,
+      "paginas": "44-47",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "dTpa",
+        "topico": 20,
+        "nome": "Tríplice bacteriana acelular do adulto - dTpa",
+        "pag": "44-47",
+        "elegibilidade": {
+          "grupos": [
+            {
+              "grupo": "GESTANTE",
+              "condicao": "a partir da 20ª semana, em cada gestação"
+            },
+            {
+              "grupo": "PUERPERA_ATE_45D",
+              "condicao": "se não vacinada na gestação"
+            },
+            {
+              "grupo": "PROFISSIONAL_SAUDE",
+              "condicao": "qualquer área de atuação"
+            },
+            {
+              "grupo": "PARTEIRA_TRADICIONAL_OU_ESTAGIARIO_MATERNIDADE_UTI_NEONATAL"
+            }
+          ]
+        },
+        "gestante": [
+          {
+            "historico": "sem histórico de doses",
+            "faca": "3 doses de toxoide dift./tetânico (60 d; mín. 30 em situações especiais): 2 dT + 1 dTpa a partir da 20ª semana. Se chegar após a 20ª semana: dTpa como 1ª dose e completar com dT, de preferência ainda na gestação; senão, no puerpério até 45 dias."
+          },
+          {
+            "historico": "1 dose",
+            "faca": "2 doses: 1 dT + 1 dTpa (≥20ª semana). Se chegar ≥20 sem: dTpa, depois dT, preferencialmente na gestação, senão puerpério até 45 dias."
+          },
+          {
+            "historico": "2 doses",
+            "faca": "1 dTpa a partir da 20ª semana (60 d; mín. 30). Preferir na gestação; se impossível, puerpério até 45 dias."
+          },
+          {
+            "historico": "esquema completo",
+            "faca": "1 dTpa a partir da 20ª semana, a cada gravidez; senão pós-parto até 45 dias."
+          }
+        ],
+        "profissionais_estagiarios_parteiras": [
+          {
+            "historico": "esquema completo",
+            "faca": "1 dTpa (mesmo se dT há <10 anos); depois reforço a cada 10 anos com dTpa (5 anos se risco)."
+          },
+          {
+            "historico": "menos de 3 doses",
+            "faca": "1 dTpa + 1 ou 2 dT para totalizar 3 doses (1 com pertussis), 60 d (mín. 30 excepcional); depois reforço a cada 10 anos com dTpa."
+          },
+          {
+            "historico": "dTpa na gestação nos últimos 10 anos",
+            "faca": "Próxima dose após 10 anos (5 se risco) ou em nova gestação."
+          }
+        ],
+        "contraindicacoes": [
+          {
+            "codigo": "ANAFILAXIA_VACINA_ANTERIOR",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Choque anafilático após penta, DTP, DT, dT, DTPa, dTpa, penta/hexa acelular ou componente; avaliar caso a caso."
+          },
+          {
+            "codigo": "ENCEFALOPATIA_7D_POS_DOSE",
+            "efeito": "CONTRAINDICADA",
+            "obs": "Continuar o esquema só com dT."
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "HIV_ASSINTOMATICO_SEM_IMUNODEPRESSAO",
+            "efeito": "PRECAUCAO",
+            "obs": "Não contraindica; resposta pode ser menor em imunodeprimidos."
+          },
+          {
+            "codigo": "IMUNOSSUPRESSOR_BIOLOGICO_EM_USO",
+            "efeito": "PRECAUCAO",
+            "obs": "Resposta pode estar alterada."
+          },
+          {
+            "codigo": "EVENTO_POS_PERTUSSIS",
+            "efeito": "AVALIACAO_MEDICA",
+            "obs": "Temp ≥40 °C em 48 h, HHE em 48 h, choro persistente ≥3 h em 48 h, ou convulsão em 3 dias: avaliar doses adicionais."
+          }
+        ],
+        "administracao": "IM, deltoide, 0,5 mL."
+      }
+    },
+    {
+      "codigo": "VSR",
+      "nome": "Vírus sincicial respiratório A e B (recombinante) - gestantes",
+      "secao": 21,
+      "paginas": "47-49",
+      "apelidos": [],
+      "avaliavel": false,
+      "dados_origem": {
+        "id": "VSR",
+        "topico": 21,
+        "nome": "Vírus sincicial respiratório A e B (recombinante) - gestantes",
+        "pag": "47-49",
+        "elegibilidade": {
+          "grupos": [
+            {
+              "grupo": "GESTANTE",
+              "condicao": "a partir da 28ª semana gestacional, sem restrição de idade materna"
+            }
+          ]
+        },
+        "doses": [
+          {
+            "dose": "Dose única",
+            "regra": "1 dose em CADA gestação, o mais cedo possível a partir da 28ª semana. Sem limite superior, exceto mulher em trabalho de parto ativo."
+          }
+        ],
+        "contraindicacoes": [
+          {
+            "usa_bloco": "HIPERSENSIBILIDADE"
+          }
+        ],
+        "precaucoes": [
+          {
+            "codigo": "FEBRE_AGUDA_MOD_GRAVE",
+            "efeito": "ADIAR",
+            "obs": "Febre moderada a alta; resfriado leve sem febre não adia."
+          },
+          {
+            "codigo": "TROMBOCITOPENIA_OU_COAGULOPATIA",
+            "efeito": "PRECAUCAO"
+          },
+          {
+            "codigo": "IMUNOSSUPRESSOR_BIOLOGICO_EM_USO",
+            "efeito": "PRECAUCAO",
+            "obs": "Resposta imune pode ser reduzida; considerar individualmente."
+          }
+        ],
+        "administracao": "IM, deltoide, 0,5 mL. Se aplicada junto com outra injetável, usar locais diferentes. ESAVI persistente >72 h: investigar outras causas."
+      }
+    }
+  ]
+}

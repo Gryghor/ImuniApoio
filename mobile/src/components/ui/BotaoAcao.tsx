@@ -3,7 +3,8 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from "rea
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { Texto as Text } from "@/components/ui/Tipografia";
 import { ArrowUpRight, type LucideIcon } from "lucide-react-native";
-import { tema } from "@/constants/tema";
+import type { Tema } from "@/constants/tema";
+import { useEstilosTema } from "@/stores/tema";
 
 type PropriedadesBotaoAcao = {
   titulo: string;
@@ -16,6 +17,7 @@ type PropriedadesBotaoAcao = {
 };
 
 export function BotaoAcao({ titulo, descricao, dicaAcessibilidade, icone: Icone, aoPressionar, style, bordaDegrade }: PropriedadesBotaoAcao) {
+  const { tema, estilos } = useEstilosTema(criarEstilos);
   const cores = tema.cores.inicio.atalho;
   const [sobCursor, definirSobCursor] = useState(false);
   const identificadorDegrade = `borda-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
@@ -56,7 +58,7 @@ export function BotaoAcao({ titulo, descricao, dicaAcessibilidade, icone: Icone,
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (tema: Tema) => StyleSheet.create({
   botao: {
     minHeight: tema.inicio.alturaAtalho,
     borderRadius: tema.raios.cartao,

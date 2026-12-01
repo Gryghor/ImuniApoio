@@ -11,7 +11,9 @@
     "dev": "node --watch app/servidor.js",
     "test": "node --test",
     "migrar": "knex migrate:latest",
-    "migracoes:status": "knex migrate:list"
+    "migracoes:status": "knex migrate:list",
+    "calendario:converter": "node scripts/converterCalendario.js",
+    "calendario:carregar": "node scripts/carregarCalendario.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

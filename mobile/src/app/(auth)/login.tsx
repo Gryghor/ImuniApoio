@@ -5,11 +5,13 @@ import { router } from "expo-router";
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { TextoTitulo } from "@/components/ui/TextoTitulo";
-import { tema } from "@/constants/tema";
+import type { Tema } from "@/constants/tema";
+import { useEstilosTema } from "@/stores/tema";
 
 type ErrosFormulario = { email?: string; senha?: string };
 
 export default function TelaLogin() {
+  const { tema, estilos } = useEstilosTema(criarEstilos);
   const [email, definirEmail] = useState("");
   const [senha, definirSenha] = useState("");
   const [senhaVisivel, definirSenhaVisivel] = useState(false);
@@ -84,7 +86,7 @@ export default function TelaLogin() {
           <View style={[estilos.container, modoDigitacao && estilos.containerDigitacao]}>
             <View style={estilos.apresentacao}>
               <Image source={require("../../../assets/mascote-imuneApoio.png")} resizeMode="contain"
-                style={{ width: larguraLogo, height: larguraLogo / tema.inicio.proporcaoLogo }} accessibilityLabel="Logo ImuniApoio" />
+                style={[estilos.logo, { width: larguraLogo, height: larguraLogo / tema.inicio.proporcaoLogo }]} accessibilityLabel="Logo ImuniApoio" />
               {!modoDigitacao ? <View style={estilos.boasVindas}>
                 <Text style={estilos.etiqueta}>BEM-VINDO AO IMUNIAPOIO</Text>
                 <TextoTitulo variante="destaque" style={estilos.titulo}>Bom ter você por aqui.</TextoTitulo>
@@ -143,7 +145,7 @@ export default function TelaLogin() {
   );
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (tema: Tema) => StyleSheet.create({
   tela: { flex: 1, backgroundColor: tema.cores.identidade.superficie },
   teclado: { flex: 1 },
   areaRolagem: { flex: 1 },
@@ -152,6 +154,7 @@ const estilos = StyleSheet.create({
   containerDigitacao: { gap: tema.espacamentos.entreAcoes },
   container: { width: "100%", maxWidth: tema.login.larguraMaxima, alignSelf: "center", paddingHorizontal: tema.espacamentos.pagina, gap: tema.espacamentos.secao },
   apresentacao: { alignItems: "center", gap: tema.espacamentos.secao },
+  logo: { backgroundColor: tema.cores.identidade.fundoLogo, borderRadius: tema.raios.balao },
   boasVindas: { alignItems: "center", gap: tema.espacamentos.medio },
   etiqueta: { color: tema.cores.marca, fontSize: tema.tipografia.tamanhos.legenda, fontWeight: tema.tipografia.pesos.forte },
   titulo: { color: tema.cores.inicio.titulo, textAlign: "center", lineHeight: tema.login.entrelinhaTitulo },
@@ -165,7 +168,7 @@ const estilos = StyleSheet.create({
   entrada: { flex: 1, minWidth: 0, minHeight: tema.login.alturaCampo, paddingVertical: tema.espacamentos.controle, paddingRight: tema.espacamentos.medio, color: tema.cores.texto, fontSize: tema.tipografia.tamanhos.corpo, outlineWidth: 0 },
   visibilidade: { width: tema.dimensoes.alturaControle, height: tema.dimensoes.alturaControle, alignItems: "center", justifyContent: "center" },
   erro: { color: tema.cores.conversa.erro, fontSize: tema.tipografia.tamanhos.auxiliar },
-  botao: { minHeight: tema.login.alturaBotao, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: tema.espacamentos.medio, backgroundColor: tema.cores.marca, borderRadius: tema.raios.circular, marginTop: tema.espacamentos.pequeno },
+  botao: { minHeight: tema.login.alturaBotao, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: tema.espacamentos.medio, backgroundColor: tema.cores.acoes.secundaria, borderRadius: tema.raios.circular, marginTop: tema.espacamentos.pequeno },
   textoBotao: { color: tema.cores.sobreAcao, fontSize: tema.tipografia.tamanhos.apoio, fontWeight: tema.tipografia.pesos.forte },
   pressionado: { opacity: tema.interacao.opacidadePressionado },
   rodape: { alignItems: "center", gap: tema.espacamentos.medio },

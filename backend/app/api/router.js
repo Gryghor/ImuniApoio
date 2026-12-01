@@ -7,6 +7,6 @@ export function criarRoteadorApi(banco, lerCartao) {
   const roteador = Router();
   roteador.use("/auth", roteadorAutenticacao);
   roteador.use("/usuarios", criarRotasUsuarios(banco));
-  roteador.use("/atendimentos", criarRotasAtendimentos(lerCartao));
+  roteador.use("/atendimentos", criarRotasAtendimentos(banco, lerCartao));
   return roteador;
 }

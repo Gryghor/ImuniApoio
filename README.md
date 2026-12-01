@@ -102,6 +102,37 @@ npm run migracoes:status
 
 A migração inicial cria `usuarios` em bancos novos. Se o banco já tiver a revisão Alembic `0001_cria_usuarios`, ela valida as colunas e adota a tabela existente sem recriar registros. Tabelas sem essa versão conhecida exigem revisão do esquema antes de migrar. O histórico `alembic_version` permanece no banco como registro da migração anterior. A migração inicial não oferece reversão automática para evitar apagar usuários. Os nomes do banco, usuário e volume do Docker foram mantidos.
 
+### Calendário vacinal no PostgreSQL
+
+`0002_cria_calendario_vacinal.js` cria o catálogo versionado e carrega o recorte de rotina já revisado. A triagem consulta apenas as versões publicadas e as vacinas marcadas como avaliáveis, usando a data de avaliação para localizar o ano do calendário.
+
+| Tabela | Campos usados pelo backend |
+| --- | --- |
+| `calendarios_vacinais` | Versão, ano, fonte, cobertura, idade máxima exclusiva, publicação e metadados do documento. |
+| `vacinas_calendario` | Código da vacina por versão, nome, seção e páginas da fonte, nomes encontrados na caderneta, autorização para cálculo e definição original. |
+| `doses_calendario` | Vacina e versão, ordem da dose, idade ideal e mínima, limites de idade, intervalo de rotina e orientação revisada para o fim da janela. |
+| `faixas_alternativas_vacinais` | Identificador por vacina e versão, vínculo opcional com a dose, início e fim da faixa, inclusão do último dia, intervalo mínimo quando indicado, critérios, indicação de avaliação profissional, contagem no esquema e fonte. |
+
+`0003_estrutura_faixas_vacinais.js` adota `A` para anos, `M` para meses e `D` para dias nos campos calculáveis. `P4A11M29D` representa 4 anos, 11 meses e 29 dias. A interface de cadastro pode exibir anos, meses e dias em campos separados. Nas faixas alternativas, `fim_inclusivo` indica se a data final faz parte da janela. Para uma faixa sem limite superior, deixe `idade_fim_faixa` vazio e use `fim_inclusivo: false`.
+
+Uma mesma dose pode ter várias faixas alternativas, cada uma com suas condições. A faixa que conta para o esquema precisa apontar para uma dose de rotina. Uma dose zero pode ser registrada com `numero_dose` vazio e `contabiliza_no_esquema: false`. Os critérios dessas faixas ficam disponíveis para cadastro e revisão. A triagem automatiza as regras de rotina já revisadas.
+
+O seed `backend/seeds/2026-importacao-revisao.json` contém as vacinas do documento fornecido e preserva as condições clínicas, as exceções e as instruções de origem para auditoria. A carga é transacional e pode ser repetida com o mesmo arquivo. Cada versão importada entra como rascunho.
+
+```powershell
+cd backend
+npm run migrar
+npm run calendario:carregar -- seeds/2026-importacao-revisao.json
+```
+
+Para converter outro arquivo no mesmo formato, indique o ano, o caminho de origem e um novo caminho de saída.
+
+```powershell
+npm run calendario:converter -- 2026 caminho/origem.json seeds/2026-nova-revisao.json
+```
+
+A triagem recebe data de nascimento, data da avaliação, produto, dose, data de aplicação, origem ou qualidade da leitura e confirmação da conferência da caderneta. Esses dados do atendimento são usados durante a requisição. Para ampliar a avaliação a situações especiais, o perfil precisará informar grupos clínicos relevantes, condições presentes ou desconhecidas e, conforme a regra, datas de eventos, tratamentos ou exposições. Essas decisões exigem critérios estruturados e revisados antes de publicação.
+
 ### API
 
 ```powershell

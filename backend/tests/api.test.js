@@ -89,7 +89,7 @@ test("executor Knex aplica a migração uma única vez e preserva os dados", asy
   const banco = newDb().adapters.createKnex();
   contexto.after(() => banco.destroy());
   const [, aplicadas] = await banco.migrate.latest(opcoesBanco.migrations);
-  assert.deepEqual(aplicadas, ["0001_cria_usuarios.js"]);
+  assert.deepEqual(aplicadas, ["0001_cria_usuarios.js", "0002_cria_calendario_vacinal.js", "0003_estrutura_faixas_vacinais.js"]);
   await banco("usuarios").insert({ nome: "Maria", email: "maria@exemplo.com" });
   const [, repetidas] = await banco.migrate.latest(opcoesBanco.migrations);
   assert.deepEqual(repetidas, []);

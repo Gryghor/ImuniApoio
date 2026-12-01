@@ -1,3 +1,5 @@
+import { dataValida } from "../core/datas.js";
+
 export const limitesFotos = { quantidade: 10, porFoto: 5 * 1024 * 1024, total: 15 * 1024 * 1024 };
 export const situacoesLeitura = ["Legível", "Parcial", "Ilegível"];
 export const esquemaLeitura = {
@@ -34,12 +36,6 @@ export function validarFotos(corpo) {
     if (!assinaturaValida || arquivo.toString("base64") !== partes[2]) throw new ErroLeitura(`Foto ${indice + 1}: conteúdo de imagem inválido.`);
     return { dados: foto.dados };
   });
-}
-
-function dataValida(valor) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(valor)) return false;
-  const data = new Date(`${valor}T12:00:00Z`);
-  return !Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === valor && valor >= "1900-01-01";
 }
 
 export function validarResultado(resultado) {

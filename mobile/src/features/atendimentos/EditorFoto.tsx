@@ -5,7 +5,8 @@ import type { ImagePickerAsset } from "expo-image-picker";
 import { Check, RotateCcw, RotateCw, X, type LucideIcon } from "lucide-react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Texto } from "@/components/ui/Tipografia";
-import { tema } from "@/constants/tema";
+import type { Tema } from "@/constants/tema";
+import { useEstilosTema } from "@/stores/tema";
 
 type Recorte = { x: number; y: number; largura: number; altura: number };
 const inteiro: Recorte = { x: 0, y: 0, largura: 1, altura: 1 };
@@ -14,6 +15,7 @@ const limitar = (valor: number, minimo: number, maximo: number) => Math.min(maxi
 function Acao({ titulo, icone: Icone, aoPressionar, desabilitado, principal = false }: {
   titulo: string; icone: LucideIcon; aoPressionar: () => void; desabilitado: boolean; principal?: boolean;
 }) {
+  const { tema, estilos } = useEstilosTema(criarEstilos);
   return <Pressable accessibilityRole="button" accessibilityLabel={titulo} accessibilityState={{ disabled: desabilitado }}
     disabled={desabilitado} onPress={aoPressionar} style={({ pressed }) => [estilos.acao, principal && estilos.principal, pressed && estilos.pressionado, desabilitado && estilos.desabilitado]}>
     <Icone size={tema.icones.pequeno} color={principal ? tema.cores.sobreAcao : tema.cores.marca} />
@@ -24,6 +26,7 @@ function Acao({ titulo, icone: Icone, aoPressionar, desabilitado, principal = fa
 function Canto({ direita, inferior, recorte, largura, altura, aoMudar, desabilitado }: {
   direita: boolean; inferior: boolean; recorte: Recorte; largura: number; altura: number; aoMudar: (recorte: Recorte) => void; desabilitado: boolean;
 }) {
+  const { estilos } = useEstilosTema(criarEstilos);
   const inicio = useRef({ x: 0, y: 0, recorte });
   function ajustar(dx: number, dy: number, base = inicio.current.recorte) {
     const x = direita ? base.x : limitar(base.x + dx, 0, base.x + base.largura - 0.1);
@@ -54,6 +57,7 @@ function Canto({ direita, inferior, recorte, largura, altura, aoMudar, desabilit
 export function EditorFoto({ foto, restantes, aoConfirmar, aoDescartar, aoCancelar }: {
   foto: ImagePickerAsset; restantes: number; aoConfirmar: (uri: string) => void; aoDescartar: () => void; aoCancelar: () => void;
 }) {
+  const { tema, estilos } = useEstilosTema(criarEstilos);
   const [imagem, definirImagem] = useState({ uri: foto.uri, width: foto.width, height: foto.height });
   const [recorte, definirRecorte] = useState(inteiro);
   const [area, definirArea] = useState({ largura: 0, altura: 0 });
@@ -137,7 +141,7 @@ export function EditorFoto({ foto, restantes, aoConfirmar, aoDescartar, aoCancel
   </Modal>;
 }
 
-const estilos = StyleSheet.create({
+const criarEstilos = (tema: Tema) => StyleSheet.create({
   tela: { flex: 1, backgroundColor: tema.cores.identidade.superficie },
   cabecalho: { flexDirection: "row", alignItems: "center", gap: tema.espacamentos.pequeno, padding: tema.espacamentos.medio },
   fechar: { width: tema.dimensoes.alturaControle, height: tema.dimensoes.alturaControle, justifyContent: "center", alignItems: "center" },
@@ -149,11 +153,11 @@ const estilos = StyleSheet.create({
   sombra: { position: "absolute", backgroundColor: tema.cores.conversa.mascaraFoto },
   recorte: { position: "absolute", borderWidth: tema.dimensoes.borda, borderColor: tema.cores.sobreAcao },
   alca: { position: "absolute", width: tema.dimensoes.alturaControle, height: tema.dimensoes.alturaControle, transform: [{ translateX: -tema.dimensoes.alturaControle / 2 }, { translateY: -tema.dimensoes.alturaControle / 2 }], alignItems: "center", justifyContent: "center", touchAction: "none" },
-  ponto: { width: tema.espacamentos.controle, height: tema.espacamentos.controle, borderRadius: tema.raios.circular, backgroundColor: tema.cores.sobreAcao, borderWidth: tema.dimensoes.borda, borderColor: tema.cores.marca },
+  ponto: { width: tema.espacamentos.controle, height: tema.espacamentos.controle, borderRadius: tema.raios.circular, backgroundColor: tema.cores.sobreAcao, borderWidth: tema.dimensoes.borda, borderColor: tema.cores.acoes.secundaria },
   rodape: { padding: tema.espacamentos.controle, gap: tema.espacamentos.pequeno },
   ferramentas: { flexDirection: "row", gap: tema.espacamentos.pequeno, justifyContent: "center", flexWrap: "wrap" },
   acao: { minHeight: tema.dimensoes.alturaControle, paddingHorizontal: tema.espacamentos.controle, paddingVertical: tema.espacamentos.pequeno, borderRadius: tema.raios.circular, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: tema.espacamentos.pequeno, backgroundColor: tema.cores.conversa.acentoSuave },
-  principal: { backgroundColor: tema.cores.marca },
+  principal: { backgroundColor: tema.cores.acoes.secundaria },
   textoAcao: { color: tema.cores.marca, fontSize: tema.tipografia.tamanhos.auxiliar, fontWeight: tema.tipografia.pesos.medio },
   sobreAcao: { color: tema.cores.sobreAcao },
   erro: { color: tema.cores.conversa.erro, fontSize: tema.tipografia.tamanhos.auxiliar },
